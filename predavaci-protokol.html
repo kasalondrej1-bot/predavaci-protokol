@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 03.12.2026-I</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 04.12.2026-K</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -181,7 +181,7 @@ const syncF=()=>{const i=K.find(e=>e.dataset.k=='informovan');if(!i.dataset.man)
 function updSig(){const s=mySig();$('usigw').style.display=s?'':'none';const u=!!s&&$('usig').checked;$('sgi').src=s||'';$('sgi').style.display=u?'block':'none';$('sgT').style.display=u?'none':'block'}
 document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){if(k=='informovan')e.target.dataset.man=e.target.value?'1':'';if(k=='firma')syncF();if(k=='jmT'){$('usig').checked=e.target.value.trim()=='Ondřej Kasal';updSig()}sv()}});
 $('usig').onchange=updSig;$('upl').onclick=()=>$('supf').click();
-$('supf').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,600/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);try{localStorage.setItem('turtoSig',c.toDataURL('image/jpeg',.9))}catch(er){}$('usig').checked=true;K.find(x=>x.dataset.k=='jmT').value='Ondřej Kasal';updSig()};i.src=URL.createObjectURL(f);e.target.value=''};
+$('supf').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,600/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);try{localStorage.setItem('turtoSig',c.toDataURL('image/jpeg',.9))}catch(er){}snapSig='';$('usig').checked=true;K.find(x=>x.dataset.k=='jmT').value='Ondřej Kasal';updSig()};i.src=URL.createObjectURL(f);e.target.value=''};
 $('gps').onclick=()=>{const m=K.find(e=>e.dataset.k=='misto'),b=$('gps');if(!navigator.geolocation){b.textContent='GPS není k dispozici';return}b.textContent='Zjišťuji polohu…';navigator.geolocation.getCurrentPosition(p=>{m.value='GPS '+p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)+'; '+m.value.replace(/^GPS [\d.,\s-]+;?\s*/,'');m.focus();m.setSelectionRange(m.value.length,m.value.length);b.textContent='Doplnit GPS polohu';sv()},()=>{b.textContent='GPS se nepodařilo zjistit (povol polohu)'},{enableHighAccuracy:true,timeout:15000})};
 $('gps2').onclick=()=>{const a=K.find(e=>e.dataset.k=='adrStavby'),b=$('gps2'),m=$('gm');if(!navigator.geolocation){m.textContent='GPS není k dispozici.';return}b.textContent='Zjišťuji polohu…';m.textContent='';
 navigator.geolocation.getCurrentPosition(async p=>{const la=p.coords.latitude,lo=p.coords.longitude,g=la.toFixed(5)+', '+lo.toFixed(5);b.textContent='Doplnit adresu z GPS';
@@ -385,8 +385,8 @@ async function sbVerify(o,n){
     const bad=[];
     if(+d.ts!==o.ts)bad.push('nová verze se nezapsala');
     if((+d.pc||0)!==n)bad.push('fotky ('+(+d.pc||0)+' z '+n+')');
-    if((o.sgT||'').length!==(d.sg||'').length)bad.push('podpis zákazníka');
-    if((o.sgO||'').length!==(d.so||'').length)bad.push('podpis Turto');
+    if((o.sgT||'').length!==(d.sg||'').length)bad.push('podpis TURTO');
+    if((o.sgO||'').length!==(d.so||'').length)bad.push('podpis zákazníka');
     const df=diffFields(o,d);if(df.length)bad.push('pole: '+df.join(', '));
     return bad.join(', ');
   }catch(e){return null}
@@ -401,24 +401,27 @@ async function checkAll(){
     scopeLbl=dets.length?dets.map(d=>d.dataset.lbl).join(', '):'všechny měsíce',
     inScope=dt=>!openKeys.length||openKeys.includes(dt?String(dt).slice(0,7):'0000-00'),
     SJ=J.filter(j=>inScope(j.k&&j.k.datum));
-  const rm=new Map(rem.map(x=>[x.id,x])),probs=[],nosig=[],incompl=[];
+  const rm=new Map(rem.map(x=>[x.id,x])),probs=[],nosig=[],nosigT=[],incompl=[];
   SJ.forEach(j=>{
     const c=rm.get(j.id),p=[];
     if(!c||c.del==='true')p.push('chybí v cloudu');
     else{
       if((+c.pc||0)<(j.photoCount||0))p.push('v cloudu je '+(+c.pc||0)+' z '+(j.photoCount||0)+' fotek');
-      if(j.sgT&&!c.sg)p.push('podpis zákazníka chybí v cloudu');
-      if(j.sgO&&!c.so)p.push('podpis Turto chybí v cloudu');
+      if(j.sgT&&!c.sg)p.push('podpis TURTO chybí v cloudu');
+      if(j.sgO&&!c.so)p.push('podpis zákazníka chybí v cloudu');
       if((+c.ts||0)<=(j.ts||0)){const df=diffFields(j,c);if(df.length)p.push('v cloudu se liší pole: '+df.join(', '))}
     }
     if(p.length)probs.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'): '+p.join('; ')+'</li>');
     const mi=missingOf(j);if(mi.length)incompl.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'): '+mi.join(', ')+'</li>');
-    if(!j.sgT)nosig.push(esc(j.t||j.id)+' ('+fmtDatum(j.k&&j.k.datum||'')+')');
+    const lbl=esc(j.t||j.id)+' ('+fmtDatum(j.k&&j.k.datum||'')+')';
+    if(!j.sgO)nosig.push(lbl);
+    if(!j.sgT&&(((j.k&&j.k.jmT)||'Ondřej Kasal').trim()!=='Ondřej Kasal'))nosigT.push(lbl);
   });
   const cloudOnly=rem.filter(x=>x.id!==FAKT_ID&&x.del!=='true'&&inScope(x.k&&x.k.datum)&&!J.some(j=>j.id===x.id)).length;
   out.innerHTML=(probs.length?'<div style="color:#e53935"><b>⚠ Nalezeno '+probs.length+' problémů:</b><ul style="margin:4px 0 4px 18px">'+probs.join('')+'</ul>Zakázku otevři a dej Uložit.</div>':'<div style="color:#43a047"><b>✅ Všechny zkontrolované zakázky ('+SJ.length+') jsou v cloudu kompletní.</b></div>')
     +(incompl.length?'<div style="margin-top:6px"><b>Nevyplněno ('+incompl.length+' zakázek):</b><ul style="margin:4px 0 4px 18px">'+incompl.join('')+'</ul></div>':'')
     +(nosig.length?'<div style="opacity:.8;margin-top:4px">Bez podpisu zákazníka ('+nosig.length+'): '+nosig.join(', ')+'</div>':'')
+    +(nosigT.length?'<div style="opacity:.8;margin-top:4px">Bez podpisu TURTO – jiné jméno bez ručního podpisu ('+nosigT.length+'): '+nosigT.join(', ')+'</div>':'')
     +(cloudOnly?'<div style="opacity:.8;margin-top:4px">V cloudu je ještě '+cloudOnly+' zakázek, které toto zařízení nemá (v kontrolovaném období).</div>':'')
     +'<div style="opacity:.6;margin-top:4px">Zkontrolováno: '+esc(scopeLbl)+' · '+new Date().toLocaleTimeString('cs-CZ')+'</div>';
 }
@@ -493,11 +496,13 @@ const fmtDatum=s=>s?s.split('-').reverse().join('.'):'';
 const byDatum=(a,b)=>{const da=a.k&&a.k.datum||'',db=b.k&&b.k.datum||'';return da>db?-1:da<db?1:0};
 let saving=false,again=false,curP=Promise.resolve(),loadingJob=false,photosIncomplete=false;
 async function sbLoadPhotos(id){try{const r=await fetch(SB_URL+'/rest/v1/zakazky?id=eq.'+encodeURIComponent(id)+'&select=data',{headers:sbH});if(!r.ok)return[];const a=await r.json();return(a[0]&&a[0].data&&a[0].data.photos)||[]}catch(e){return[]}}
+let snapSig='';
+const customSig=()=>{try{const t=localStorage.getItem('turtoSig');return t&&t!==SIG?t:''}catch(e){return ''}};
 function snapJob(){
   commit();
   const k={};K.forEach(e=>k[e.dataset.k]=e.value);
   const t=(V('akce')||V('firma')||'Bez názvu')+(V('firma')&&V('akce')?' – '+V('firma'):'');
-  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig()};
+  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):''};
 }
 function upsertLocal(o){const i=J.findIndex(x=>x.id==o.id);if(i>=0)J[i]=o;else J.unshift(o);J.sort(byDatum);try{localStorage.setItem('turtoJobs',JSON.stringify(J));return true}catch(e){return false}}
 async function persistOnce(manual){
@@ -687,7 +692,7 @@ function renderJobList(){
 }
 
 $('jo').onclick=()=>{if(getRole()==='prace')return;hideCN();const l=$('jl');if(l.style.display=='block'){l.style.display='none';return}l.style.display='block';l.innerHTML=renderJobList();if(getRole()==='turto')refreshFakt().then(ch=>{if(ch&&l.style.display=='block')l.innerHTML=renderJobList()})};
-function rst(){K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);drawMat();setPraceTab(_praceTab);dph()}
+function rst(){snapSig='';K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);drawMat();setPraceTab(_praceTab);dph()}
 async function applyJob(j,ph){
   rst();
   K.forEach(e=>{if(j.k&&j.k[e.dataset.k]!=null)e.value=j.k[e.dataset.k]});
@@ -697,7 +702,7 @@ async function applyJob(j,ph){
   $('usig').checked=(j.k.jmT||'Ondřej Kasal').trim()=='Ondřej Kasal';updSig();
   selMat=j.selMat||{};selPrace=j.selPrace||{};dopPvc=j.dopPvc||{};dopInj=j.dopInj||{};custMat=j.custMat||[];custPrace=j.custPrace||[];
   if($('sleva-prace'))$('sleva-prace').value=j.slevaP||0;
-  photos=ph||[];
+  photos=ph||[];snapSig=j.sgS||'';
   $('pr').checked=!!j.pr;$('pr2').checked=!!j.pr2;
   await $('sgT').setImg(j.sgT||'');await $('sgO').setImg(j.sgO||'');
   drawMat();setPraceTab(_praceTab);dph();
@@ -1268,7 +1273,7 @@ async function buildCNpdf(){
 const pnTxt=(i,n)=>{const z=V('zakazka');return(z?'Zakázka č. '+z+' · ':'')+'Strana '+(i+1)+' / '+n};
 async function buildPdf(withPrices){
   const sg=['sgT','sgO'].map(i=>$(i).sig());
-  if(mySig()&&$('usig').checked)sg[0]=mySig();
+  if($('usig').checked&&(snapSig||mySig()))sg[0]=snapSig||mySig();
   commit();
   const P=pages(sg,withPrices),st=$('stage');
   st.innerHTML=P.join('');
@@ -1304,7 +1309,7 @@ $('nahled').onclick=async()=>{
   try{
     const sg=[$('sgT').sig()||null,null];
     if($('sgO').sig())sg[1]=$('sgO').sig();
-    if(mySig()&&$('usig').checked)sg[0]=mySig();
+    if($('usig').checked&&(snapSig||mySig()))sg[0]=snapSig||mySig();
     commit();
     const P=pages(sg,false),st=$('stage');
     st.innerHTML=P.join('');
