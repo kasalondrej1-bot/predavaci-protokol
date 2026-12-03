@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 03.12.2026-F</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 03.12.2026-G</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -418,6 +418,48 @@ async function checkAll(){
     +(cloudOnly?'<div style="opacity:.8;margin-top:4px">V cloudu je ještě '+cloudOnly+' zakázek, které toto zařízení nemá.</div>':'')
     +'<div style="opacity:.6;margin-top:4px">Zkontrolováno '+new Date().toLocaleTimeString('cs-CZ')+'</div>';
 }
+async function tablePdf(key,label,btn){
+  const wrap=document.querySelector('[data-tbl="'+key+'"]'),src=wrap&&wrap.querySelector('table');
+  if(!src)return;
+  const t0=btn.textContent;btn.disabled=true;btn.textContent='⏳ Vytvářím PDF…';
+  const host=document.createElement('div');
+  try{
+    const tbl=src.cloneNode(true);
+    tbl.querySelectorAll('tr').forEach(tr=>{tr.removeAttribute('data-openj');tr.removeAttribute('title');tr.style.cursor='default'});
+    tbl.querySelectorAll('input[data-fakt]').forEach(i=>{i.parentNode.textContent=i.checked?'✔':''});
+    tbl.querySelectorAll('[title]').forEach(e=>e.removeAttribute('title'));
+    const rows=[...tbl.tBodies[0].rows],per=26,pages=Math.max(1,Math.ceil(rows.length/per));
+    const thead=tbl.tHead.cloneNode(true),tfoot=tbl.tFoot?tbl.tFoot.cloneNode(true):null;
+    const datum=new Date().toLocaleDateString('cs-CZ');
+    host.style.cssText='position:absolute;left:-9999px;top:0;width:1250px;background:#fff;color:#111;font-family:Arial,sans-serif;padding:16px 20px;box-sizing:border-box';
+    document.body.appendChild(host);
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'landscape'});
+    for(let p=0;p<pages;p++){
+      host.innerHTML='';
+      const h=document.createElement('div');
+      h.style.cssText='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px';
+      h.innerHTML='<div style="font-size:20px;font-weight:700">Zakázky – '+esc(label)+'</div><div style="font-size:12px;color:#555">vytvořeno '+datum+'</div>';
+      host.appendChild(h);
+      const t=document.createElement('table');t.style.cssText=src.style.cssText;
+      t.appendChild(thead.cloneNode(true));
+      const tb=document.createElement('tbody');
+      rows.slice(p*per,(p+1)*per).forEach(r=>tb.appendChild(r.cloneNode(true)));
+      t.appendChild(tb);
+      if(tfoot&&p===pages-1)t.appendChild(tfoot.cloneNode(true));
+      host.appendChild(t);
+      const f=document.createElement('div');f.style.cssText='text-align:right;font-size:11px;color:#555;margin-top:8px';
+      f.textContent='Strana '+(p+1)+' / '+pages;host.appendChild(f);
+      const c=await html2canvas(host,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
+      if(p)pdf.addPage();
+      const w=281,hh=Math.min(194,c.height*w/c.width);
+      pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',8,8,w,hh);
+    }
+    const nm='Zakazky-'+label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-')+'.pdf';
+    pdf.save(nm);
+  }catch(er){alert('Chyba PDF: '+er.message)}
+  if(host.parentNode)host.parentNode.removeChild(host);
+  btn.disabled=false;btn.textContent=t0;
+}
 async function sbSave(o,phs){try{const r=await fetch(SB_URL+'/rest/v1/zakazky',{method:'POST',headers:{...sbH,'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:o.id,data:{...o,photos:phs||[]},updated_at:new Date().toISOString()})});return r.ok}catch(e){return false}}
 async function sbLoad(){
   // Načteme data bez fotek (jsou příliš velké -> timeout)
@@ -603,7 +645,8 @@ function renderJobList(){
           +'<td style="padding:6px;text-align:center;font-weight:bold;background:#c62828;color:#fff">K fakturaci<br>ONDRA</td>'
           +'<td colspan="4" style="padding:4px 6px;text-align:right;font-weight:bold;background:#388e3c;color:#fff">CELKEM: '+cz(sumCelkBez)+' Kč</td></tr>'
         :'';
-      html+='<div style="overflow-x:auto;margin:8px 0 4px">'
+      html+='<div style="display:flex;justify-content:flex-end;margin:8px 0 0"><button class="b s" data-tblpdf="'+key+'" data-lbl="'+esc(label)+'">⬇ Celá tabulka do PDF</button></div>'
+        +'<div data-tbl="'+key+'" style="overflow-x:auto;margin:8px 0 4px">'
         +'<table style="width:100%;border-collapse:collapse;font-size:11px;font-family:Arial,sans-serif;background:#fff;color:#111">'
         +'<thead><tr style="background:#1565c0;color:#fff;font-weight:bold">'
         +(getRole()==='turto'?'<th style="padding:4px 6px;text-align:center">Fakt.</th>':'')+'<th style="padding:4px 6px;text-align:left">Typ</th>'+'<th style="padding:4px 6px;text-align:left">Datum</th>'
@@ -688,6 +731,8 @@ async function withJob(j,fn){
 $('jl').onclick=async e=>{
   const findJ=id=>J.find(z=>z.id==id)||JS().find(z=>z.id==id);
   if(e.target.closest('[data-check]')){await checkAll();return}
+  const tbp=e.target.closest('[data-tblpdf]');
+  if(tbp){await tablePdf(tbp.dataset.tblpdf,tbp.dataset.lbl||'',tbp);return}
   const fc=e.target.closest('input[data-fakt]');
   if(fc){
     const id=fc.dataset.fakt;
