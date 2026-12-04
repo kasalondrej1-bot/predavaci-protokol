@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 04.12.2026-K</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 05.12.2026-L</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -131,6 +131,16 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 <section class="sec" id="s4"><h2>Podpisy</h2><div class="g">
 <div><label>Za TURTO – jméno (jiné jméno = podepíšeš ručně)</label><input data-k="jmT" value="Ondřej Kasal"><div class="opt" id="usigw" style="margin-top:8px"><label><input type="checkbox" id="usig" checked>Použít uložený podpis</label></div><img id="sgi" style="display:none;max-height:90px;margin:6px 0;background:#fff;border-radius:4px"><canvas class="sg" id="sgT"></canvas><button class="b l" data-clr="sgT">Smazat podpis</button> <button class="b l" id="upl">Nahrát uložený podpis</button><input type="file" id="supf" accept="image/*" hidden></div>
 <div><label>Za objednatele – jméno a firma</label><input data-k="jmO"><label>Podpis (prstem nebo perem)</label><canvas class="sg" id="sgO"></canvas><button class="b l" data-clr="sgO">Smazat podpis</button></div></div>
+<div id="rsBox" style="margin-top:14px;padding:12px;border:1px solid var(--ln);border-radius:8px">
+<h3 style="margin:0 0 4px">Podpis zákazníka na dálku</h3>
+<div style="font-size:13px;color:var(--mu);margin-bottom:8px">Zákazník dostane odkaz, protokol (bez cen) si prohlédne na telefonu a podepíše. Podpis se po chvíli sám objeví v zakázce.</div>
+<div id="rsStat" style="margin-bottom:8px"></div>
+<div id="rsActs" style="display:none;flex-direction:column;gap:8px;margin-bottom:10px">
+<input id="rsLink" readonly style="font-size:13px">
+<div class="bar" style="flex-wrap:wrap"><button class="b l" id="rsMail">✉ Poslat e-mailem</button><button class="b l" id="rsCopy">📋 Kopírovat odkaz</button><button class="b l" id="rsSms">💬 Připravit SMS</button><button class="b l" id="rsChk">🔄 Zkontrolovat podpis</button></div>
+</div>
+<button class="b" id="rsMk">✍ Vytvořit odkaz k podpisu</button>
+</div>
 <div class="bar"><button class="b l" id="nahled">👁 Zobrazit náhled PDF</button><button class="b" id="mk">Vytvořit PDF</button></div>
 <div id="nahledBox" style="display:none;margin-top:12px"><div id="nahledPages" style="display:flex;flex-direction:column;gap:8px"></div></div>
 <div id="out"></div></section>
@@ -467,6 +477,128 @@ async function tablePdf(key,label,btn){
   if(host.parentNode)host.parentNode.removeChild(host);
   btn.disabled=false;btn.textContent=t0;
 }
+/* ===== PODPIS ZÁKAZNÍKA NA DÁLKU ===== */
+let remSign=null,rsPolling=false;
+const rsToken=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const rsLink=t=>new URL('podpis.html?t='+t,location.href).href;
+const rsDt=d=>new Date(d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+function rsBadge(x){
+  if(!x.rs)return'';
+  return x.rs.stav==='podepsano'
+    ?' <span style="color:#43a047;font-size:12px;font-weight:700;white-space:nowrap">✍ podepsáno na dálku '+rsDt(x.rs.podepsano)+'</span>'
+    :' <span style="color:#f9a825;font-size:12px;font-weight:700;white-space:nowrap">⏳ čeká na podpis</span>';
+}
+function updateRsUI(){
+  const st=$('rsStat'),ac=$('rsActs'),mk=$('rsMk');if(!st)return;
+  if(!remSign){st.textContent='Odkaz zatím nebyl vytvořen.';ac.style.display='none';mk.textContent='✍ Vytvořit odkaz k podpisu';return}
+  st.innerHTML=remSign.stav==='podepsano'
+    ?'✅ Zákazník <b>'+esc(remSign.jmeno||'')+'</b> podepsal na dálku '+new Date(remSign.podepsano).toLocaleString('cs-CZ')
+    :'⏳ Čeká na podpis zákazníka (odkaz vytvořen '+new Date(remSign.created).toLocaleString('cs-CZ')+')';
+  $('rsLink').value=rsLink(remSign.token);ac.style.display='flex';mk.textContent='✍ Vytvořit nový odkaz';
+}
+async function rsCall(fn,body){
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH,body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(fn+': HTTP '+r.status+' '+(await r.text()).slice(0,200));
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+async function uploadObj(blob,path,type){
+  const res=await fetch(`${SUPA_URL}/storage/v1/object/protokoly/${path}`,{method:'POST',headers:{'Authorization':`Bearer ${SUPA_KEY}`,'Content-Type':type,'x-upsert':'true'},body:blob});
+  if(!res.ok)throw new Error('Nahrání souboru se nezdařilo ('+res.status+'): '+(await res.text()).slice(0,200));
+}
+async function renderPageImages(){
+  const sg=[$('sgT').sig(),''];
+  if($('usig').checked&&(snapSig||mySig()))sg[0]=snapSig||mySig();
+  commit();
+  const P=pages(sg,false),st=$('stage');
+  st.innerHTML=P.join('');
+  const els=[...st.children];
+  els.forEach((e,i)=>e.querySelector('.pn').textContent=pnTxt(i,els.length));
+  const out=[];
+  for(const el of els){
+    const c=await html2canvas(el,{scale:1.6,backgroundColor:'#fff',useCORS:true,allowTaint:true,imageTimeout:15000,logging:false});
+    out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',0.82)));
+  }
+  st.innerHTML='';
+  return out;
+}
+async function rsCreate(){
+  const b=$('rsMk'),t0=b.textContent;
+  const mi=missingOf(snapJob());
+  if(mi.length&&!confirm('Není vyplněno:\n• '+mi.join('\n• ')+'\n\nPřesto poslat protokol k podpisu?'))return;
+  b.disabled=true;
+  try{
+    b.textContent='Ukládám zakázku…';await persist(true);
+    if(!jid)throw new Error('Zakázku se nepodařilo uložit – vyplň alespoň akci nebo firmu.');
+    b.textContent='Vytvářím stránky protokolu…';
+    const blobs=await renderPageImages(),token=rsToken();
+    for(let i=0;i<blobs.length;i++){b.textContent='Nahrávám '+(i+1)+'/'+blobs.length+'…';await uploadObj(blobs[i],'podpis/'+token+'/p'+(i+1)+'.jpg','image/jpeg')}
+    b.textContent='Vytvářím PDF…';
+    const pdf=await buildPdf(false);
+    await uploadObj(pdf.output('blob'),'podpis/'+token+'/protokol.pdf','application/pdf');
+    await rsCall('podpis_vytvor',{p_token:token,p_job:jid,p_nazev:(V('akce')||V('firma')||'Předávací protokol')+(V('firma')&&V('akce')?' – '+V('firma'):''),p_stran:blobs.length});
+    remSign={token,created:Date.now(),stav:'odeslano'};updateRsUI();
+    await persist(true);
+  }catch(e){alert('Odkaz k podpisu se nepodařilo vytvořit:\n'+(e.message||e)+'\n\nPokud je to poprvé, zkontroluj, že je v Supabase spuštěné nastavení podpisů (soubor podpis-nastaveni.sql).')}
+  b.disabled=false;b.textContent=remSign?'✍ Vytvořit nový odkaz':t0;
+}
+const rsTextMail=()=>'Dobrý den,\n\nprosíme o podepsání předávacího protokolu'+(V('akce')?' – '+V('akce'):'')+'.\nProtokol si můžete prohlédnout a podepsat na telefonu nebo počítači zde:\n'+rsLink(remSign.token)+'\n\nDěkujeme\nTURTO';
+const rsTextSms=()=>'TURTO: prosíme o podpis předávacího protokolu'+(V('akce')?' ('+V('akce')+')':'')+': '+rsLink(remSign.token);
+async function pollSigns(){
+  if(rsPolling)return 0;rsPolling=true;let n=0;
+  try{
+    const ids=new Set(J.filter(j=>j.rs&&j.rs.stav==='odeslano').map(j=>j.id));
+    if(jid&&remSign&&remSign.stav==='odeslano')ids.add(jid);
+    for(const id of ids){
+      let rows;try{rows=await rsCall('podpis_vysledky',{p_job:id})}catch(e){continue}
+      if(!rows||!rows.length)continue;
+      const r=rows[0];
+      if(id==jid){
+        await $('sgO').setImg(r.podpis);
+        const f=V('firma');K.find(e=>e.dataset.k=='jmO').value=r.jmeno+(f?' / '+f:'');
+        remSign={...remSign,stav:'podepsano',jmeno:r.jmeno,podepsano:r.podepsano,token:r.token};updateRsUI();sv();
+        jmsg('✅ Zákazník podepsal protokol na dálku: '+r.jmeno);n++;
+      }else{
+        const j=J.find(z=>z.id==id);if(!j)continue;
+        const f=(j.k&&j.k.firma)||'';
+        j.sgO=r.podpis;j.k={...j.k,jmO:r.jmeno+(f?' / '+f:'')};
+        j.rs={...j.rs,stav:'podepsano',jmeno:r.jmeno,podepsano:r.podepsano,token:r.token};j.ts=Date.now();
+        upsertLocal(j);
+        await idbReady;const ph=await fetchPhotos(j);
+        if(ph.length>=(j.photoCount||0))await sbSave(j,ph);
+        jmsg('✅ Zákazník podepsal protokol na dálku: '+(j.t||'')+' – '+r.jmeno);n++;
+      }
+    }
+    if(n&&$('jl')&&$('jl').style.display==='block')renderJL();
+  }finally{rsPolling=false}
+  return n;
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pollSigns()});
+setInterval(()=>{if(document.visibilityState==='visible')pollSigns()},45000);
+$('rsMk').onclick=rsCreate;
+$('rsMail').onclick=async()=>{
+  const to=V('email');if(!remSign)return;
+  if(!to){alert('Vyplň e-mail zákazníka (záložka Zákazník).');return}
+  const b=$('rsMail');b.disabled=true;
+  try{await emailjs.send('service_zxsdcak','template_0mk66wp',{to_email:to,firma:V('firma')||'',zprava:rsTextMail()},{publicKey:'AU1iJ2h3qmsmwUss0'});b.textContent='✅ E-mail odeslán'}
+  catch(er){alert('E-mail se nepodařilo odeslat: '+(er.text||er.message||''))}
+  b.disabled=false;setTimeout(()=>b.textContent='✉ Poslat e-mailem',4000);
+};
+$('rsCopy').onclick=async()=>{
+  const b=$('rsCopy'),l=$('rsLink');
+  try{await navigator.clipboard.writeText(l.value)}catch(e){l.select();document.execCommand('copy')}
+  b.textContent='✅ Zkopírováno';setTimeout(()=>b.textContent='📋 Kopírovat odkaz',3000);
+};
+$('rsSms').onclick=()=>{
+  if(!remSign)return;
+  let tel=(V('tel')||'').replace(/[^\d+]/g,'');if(/^\d{9}$/.test(tel))tel='+420'+tel;
+  location.href='sms:'+tel+'?&body='+encodeURIComponent(rsTextSms());
+};
+$('rsChk').onclick=async()=>{
+  const b=$('rsChk');b.disabled=true;b.textContent='Kontroluji…';
+  const n=await pollSigns();
+  b.disabled=false;b.textContent='🔄 Zkontrolovat podpis';
+  if(!n)jmsg('Zákazník zatím nepodepsal.');
+};
 async function sbSave(o,phs){try{const r=await fetch(SB_URL+'/rest/v1/zakazky',{method:'POST',headers:{...sbH,'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:o.id,data:{...o,photos:phs||[]},updated_at:new Date().toISOString()})});return r.ok}catch(e){return false}}
 async function sbLoad(){
   // Načteme data bez fotek (jsou příliš velké -> timeout)
@@ -502,7 +634,7 @@ function snapJob(){
   commit();
   const k={};K.forEach(e=>k[e.dataset.k]=e.value);
   const t=(V('akce')||V('firma')||'Bez názvu')+(V('firma')&&V('akce')?' – '+V('firma'):'');
-  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):''};
+  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):'',rs:remSign};
 }
 function upsertLocal(o){const i=J.findIndex(x=>x.id==o.id);if(i>=0)J[i]=o;else J.unshift(o);J.sort(byDatum);try{localStorage.setItem('turtoJobs',JSON.stringify(J));return true}catch(e){return false}}
 async function persistOnce(manual){
@@ -554,7 +686,7 @@ document.getElementById('inp_kontakt').addEventListener('change',e=>{const val=e
   const remoteIds=new Set((remote||[]).map(x=>x.id));
   const remoteTs=new Map((remote||[]).map(x=>[x.id,x.ts||0]));const toUpload=remote?J.filter(x=>{const rt=remoteTs.get(x.id);return rt==null||(x.ts||0)>rt}):[];
   if(toUpload.length>0){await idbReady;await Promise.all(toUpload.map(async x=>{const ph=await idb.load(x.id);if((x.photoCount||0)>ph.length)return;await sbSave(x,ph)}))}
-  fillDL();if(getRole()==='turto')await refreshFakt();renderJL();
+  fillDL();if(getRole()==='turto')await refreshFakt();renderJL();pollSigns();
   if(J.length>0)jmsg('Zakázky synchronizovány ('+J.length+')');
 })();
 function renderJL(){const l=$("jl");if(l)l.innerHTML=renderJobList();}
@@ -580,7 +712,7 @@ function renderJobList(){
       const fkJ=isFakt(x.id);
       html+='<div class="jitem'+(fkJ?' faktd':'')+'" style="display:flex;gap:8px;align-items:center;margin-bottom:6px;padding:10px 14px;background:var(--card);border-radius:8px">'
         +(getRole()==='turto'?'<label title="Vyfakturováno" style="display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;cursor:pointer"><input type="checkbox" class="fkcb" data-fakt="'+x.id+'"'+(fkJ?' checked':'')+'>Fakt.</label>':'')
-        +'<div style="flex:1;cursor:pointer" data-o="'+x.id+'"><b>'+esc(x.t||'–')+'</b><br><small style="color:var(--mu)">'+fmtDatum(x.k&&x.k.datum||'')+(x.k&&x.k.datum?' · ':'')+'<span style="opacity:.6">uloženo '+new Date(x.ts).toLocaleString('cs-CZ')+'</span></small></div>'
+        +'<div style="flex:1;cursor:pointer" data-o="'+x.id+'"><b>'+esc(x.t||'–')+'</b>'+rsBadge(x)+'<br><small style="color:var(--mu)">'+fmtDatum(x.k&&x.k.datum||'')+(x.k&&x.k.datum?' · ':'')+'<span style="opacity:.6">uloženo '+new Date(x.ts).toLocaleString('cs-CZ')+'</span></small></div>'
         +'<button class="b s" data-pdf="'+x.id+'" data-ceny="0" style="white-space:nowrap">⬇ PDF</button>'
         +'<button class="b s" data-pdf="'+x.id+'" data-ceny="1" style="white-space:nowrap;background:#2a5a2a">⬇ +ceny</button>'
         +'<button class="b s" data-zuct="'+x.id+'" style="white-space:nowrap;background:#3a3a6a">⬇ Zúčt.</button>'
@@ -691,8 +823,8 @@ function renderJobList(){
   return html;
 }
 
-$('jo').onclick=()=>{if(getRole()==='prace')return;hideCN();const l=$('jl');if(l.style.display=='block'){l.style.display='none';return}l.style.display='block';l.innerHTML=renderJobList();if(getRole()==='turto')refreshFakt().then(ch=>{if(ch&&l.style.display=='block')l.innerHTML=renderJobList()})};
-function rst(){snapSig='';K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);drawMat();setPraceTab(_praceTab);dph()}
+$('jo').onclick=()=>{if(getRole()==='prace')return;hideCN();const l=$('jl');if(l.style.display=='block'){l.style.display='none';return}l.style.display='block';l.innerHTML=renderJobList();if(getRole()==='turto')refreshFakt().then(ch=>{if(ch&&l.style.display=='block')l.innerHTML=renderJobList()});pollSigns()};
+function rst(){snapSig='';remSign=null;K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);drawMat();setPraceTab(_praceTab);dph();updateRsUI()}
 async function applyJob(j,ph){
   rst();
   K.forEach(e=>{if(j.k&&j.k[e.dataset.k]!=null)e.value=j.k[e.dataset.k]});
@@ -702,7 +834,7 @@ async function applyJob(j,ph){
   $('usig').checked=(j.k.jmT||'Ondřej Kasal').trim()=='Ondřej Kasal';updSig();
   selMat=j.selMat||{};selPrace=j.selPrace||{};dopPvc=j.dopPvc||{};dopInj=j.dopInj||{};custMat=j.custMat||[];custPrace=j.custPrace||[];
   if($('sleva-prace'))$('sleva-prace').value=j.slevaP||0;
-  photos=ph||[];snapSig=j.sgS||'';
+  photos=ph||[];snapSig=j.sgS||'';remSign=j.rs||null;updateRsUI();
   $('pr').checked=!!j.pr;$('pr2').checked=!!j.pr2;
   await $('sgT').setImg(j.sgT||'');await $('sgO').setImg(j.sgO||'');
   drawMat();setPraceTab(_praceTab);dph();

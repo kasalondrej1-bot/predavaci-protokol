@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Podpis předávacího protokolu – TURTO</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef0f4;color:#1a1f2e;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:#1a1f2e;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header b{background:#c8222f;padding:3px 10px;border-radius:3px;font-size:18px;letter-spacing:1px}
+header span{font-size:16px}
+main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 10px}
+.mu{color:#667085;font-size:14px}
+.pages{display:flex;flex-direction:column;gap:10px}
+.pages img{width:100%;height:auto;display:block;border:1px solid #d5d9e0;border-radius:4px;background:#fff}
+.lnk{display:inline-block;margin-top:10px;color:#1a56c4;font-weight:600}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text]{width:100%;font-size:17px;padding:12px;border:1px solid #c5cad3;border-radius:8px;background:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#c8222f}
+canvas{width:100%;height:200px;border:2px dashed #aab1bd;border-radius:8px;background:#fff;touch-action:none;display:block}
+.row{display:flex;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:14px 18px;cursor:pointer}
+.b1{background:#c8222f;color:#fff;flex:1;font-size:17px}
+.b1:disabled{opacity:.5}
+.b2{background:#e4e7ec;color:#1a1f2e}
+.err{color:#c8222f;font-weight:600;margin-top:10px;min-height:20px}
+.ok{text-align:center;padding:26px 10px}
+.ok .big{font-size:46px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><b>TURTO</b><span>Předávací protokol</span></header>
+<main>
+  <div id="msg" class="card">Načítám…</div>
+
+  <div id="view" class="hide">
+    <div class="card">
+      <h1 id="title"></h1>
+      <div class="mu">Prosíme o kontrolu protokolu a jeho podepsání.</div>
+    </div>
+    <div class="card">
+      <h2>Protokol</h2>
+      <div id="pages" class="pages"></div>
+      <a id="pdf" class="lnk" target="_blank" rel="noopener">Stáhnout protokol jako PDF</a>
+    </div>
+    <div class="card">
+      <h2>Podpis</h2>
+      <label for="jmeno">Jméno a příjmení</label>
+      <input type="text" id="jmeno" autocomplete="name" maxlength="120" placeholder="Jan Novák">
+      <label>Podpis (prstem nebo perem)</label>
+      <canvas id="sg"></canvas>
+      <div class="row"><button type="button" class="b2" id="clr">Smazat podpis</button></div>
+      <label class="chk"><input type="checkbox" id="souhlas"><span>Souhlasím s obsahem protokolu a potvrzuji převzetí provedených prací.</span></label>
+      <div class="err" id="err"></div>
+      <div class="row"><button type="button" class="b1" id="send">Podepsat protokol</button></div>
+    </div>
+  </div>
+</main>
+<script>
+const SB_URL='https://xwmsspcgecdvtsmmhqvq.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh3bXNzcGNnZWNkdnRzbW1ocXZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NDIzNDIsImV4cCI6MjEwODUxODM0Mn0.NAFic_q2ajFdoftPfYCZk57uO_T1Q6MafIxNnuBLP6w';
+const H={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const $=id=>document.getElementById(id);
+const token=(new URLSearchParams(location.search).get('t')||'').trim();
+const rpc=async(fn,body)=>{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+const fmt=d=>new Date(d).toLocaleString('cs-CZ');
+function show(html){const m=$('msg');m.className='card';m.innerHTML=html;m.style.display='block';$('view').classList.add('hide')}
+function done(jm,dt){show('<div class="ok"><div class="big">✅</div><h1>Protokol je podepsaný</h1><div class="mu">'+esc(jm||'')+(dt?' · '+fmt(dt):'')+'</div><p>Děkujeme. Toto okno můžete zavřít.</p></div>')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+let drawn=false;
+function initPad(){
+  const c=$('sg'),x=c.getContext('2d');
+  const fit=()=>{const r=c.getBoundingClientRect(),d=Math.max(1,window.devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);x.setTransform(d,0,0,d,0,0);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';drawn=false};
+  fit();let down=false;
+  const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke();drawn=true;e.preventDefault()});
+  c.addEventListener('pointermove',e=>{if(!down)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke();e.preventDefault()});
+  const up=()=>{down=false};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  $('clr').onclick=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);fit()};
+}
+
+async function start(){
+  if(token.length<20){show('<h1>Neplatný odkaz</h1><div class="mu">Odkaz k podpisu není úplný. Požádejte prosím o nový.</div>');return}
+  let r;
+  try{r=(await rpc('podpis_nacti',{p_token:token}))[0]}
+  catch(e){show('<h1>Nepodařilo se načíst protokol</h1><div class="mu">Zkontrolujte připojení k internetu a zkuste to znovu.</div>');return}
+  if(!r){show('<h1>Odkaz neexistuje</h1><div class="mu">Tento odkaz není platný. Požádejte prosím o nový.</div>');return}
+  if(r.stav==='podepsano'){done(r.jmeno,r.podepsano);return}
+  $('title').textContent=r.nazev||'Předávací protokol';
+  const base=SB_URL+'/storage/v1/object/public/protokoly/podpis/'+encodeURIComponent(token)+'/';
+  $('pages').innerHTML=Array.from({length:r.stran||1},(_,i)=>'<img loading="lazy" alt="Strana '+(i+1)+'" src="'+base+'p'+(i+1)+'.jpg">').join('');
+  $('pdf').href=base+'protokol.pdf';
+  $('msg').style.display='none';$('view').classList.remove('hide');
+  initPad();
+}
+
+$('send').onclick=async()=>{
+  const err=$('err'),jm=$('jmeno').value.trim();err.textContent='';
+  if(jm.length<3){err.textContent='Doplňte prosím své jméno a příjmení.';$('jmeno').focus();return}
+  if(!drawn){err.textContent='Podepište se prosím do rámečku.';return}
+  if(!$('souhlas').checked){err.textContent='Potvrďte prosím souhlas s protokolem.';return}
+  const b=$('send');b.disabled=true;b.textContent='Odesílám…';
+  try{
+    const ok=await rpc('podpis_odesli',{p_token:token,p_jmeno:jm,p_podpis:$('sg').toDataURL('image/png'),p_ua:navigator.userAgent.slice(0,300)});
+    if(ok===true)done(jm,new Date());
+    else{show('<h1>Protokol už nelze podepsat</h1><div class="mu">Byl již podepsán, nebo odkaz není platný.</div>')}
+  }catch(e){err.textContent='Odeslání se nepodařilo. Zkuste to prosím znovu.';b.disabled=false;b.textContent='Podepsat protokol'}
+};
+start();
+</script>
+</body>
+</html>
