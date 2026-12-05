@@ -58,7 +58,8 @@ button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:14px 18px
       <label>Podpis (prstem nebo perem)</label>
       <canvas id="sg"></canvas>
       <div class="row"><button type="button" class="b2" id="clr">Smazat podpis</button></div>
-      <label class="chk"><input type="checkbox" id="souhlas"><span>Souhlasím s obsahem protokolu a potvrzuji převzetí provedených prací.</span></label>
+      <label class="chk"><input type="checkbox" id="souhlas"><span id="souhlasText">Souhlasím s obsahem protokolu, potvrzuji převzetí provedených prací a souhlasím s jeho podepsáním elektronicky.</span></label>
+      <div class="mu" style="margin-top:10px;font-size:13px">K doložení podpisu se uloží vaše jméno, podpis, čas a IP adresa zařízení. Údaje zpracovává TURTO s.r.o. pouze pro prokázání převzetí prací.</div>
       <div class="err" id="err"></div>
       <div class="row"><button type="button" class="b1" id="send">Podepsat protokol</button></div>
     </div>
@@ -110,7 +111,7 @@ $('send').onclick=async()=>{
   if(!$('souhlas').checked){err.textContent='Potvrďte prosím souhlas s protokolem.';return}
   const b=$('send');b.disabled=true;b.textContent='Odesílám…';
   try{
-    const ok=await rpc('podpis_odesli',{p_token:token,p_jmeno:jm,p_podpis:$('sg').toDataURL('image/png'),p_ua:navigator.userAgent.slice(0,300)});
+    const ok=await rpc('podpis_odesli',{p_token:token,p_jmeno:jm,p_podpis:$('sg').toDataURL('image/png'),p_ua:navigator.userAgent.slice(0,300),p_souhlas:$('souhlasText').textContent.trim()});
     if(ok===true)done(jm,new Date());
     else{show('<h1>Protokol už nelze podepsat</h1><div class="mu">Byl již podepsán, nebo odkaz není platný.</div>')}
   }catch(e){err.textContent='Odeslání se nepodařilo. Zkuste to prosím znovu.';b.disabled=false;b.textContent='Podepsat protokol'}

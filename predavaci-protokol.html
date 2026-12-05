@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 05.12.2026-L</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 05.12.2026-N</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -137,7 +137,8 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 <div id="rsStat" style="margin-bottom:8px"></div>
 <div id="rsActs" style="display:none;flex-direction:column;gap:8px;margin-bottom:10px">
 <input id="rsLink" readonly style="font-size:13px">
-<div class="bar" style="flex-wrap:wrap"><button class="b l" id="rsMail">✉ Poslat e-mailem</button><button class="b l" id="rsCopy">📋 Kopírovat odkaz</button><button class="b l" id="rsSms">💬 Připravit SMS</button><button class="b l" id="rsChk">🔄 Zkontrolovat podpis</button></div>
+<div class="bar" style="flex-wrap:wrap"><button class="b l" id="rsMail">✉ Poslat e-mailem</button><button class="b l" id="rsCopy">📋 Kopírovat odkaz</button><button class="b l" id="rsSms">💬 Připravit SMS</button><button class="b l" id="rsChk">🔄 Zkontrolovat podpis</button><button class="b l" id="rsSigned" style="display:none">⬇ Podepsaný protokol (PDF)</button></div>
+<div id="rsHist" style="font-size:12px;color:var(--mu)"></div>
 </div>
 <button class="b" id="rsMk">✍ Vytvořit odkaz k podpisu</button>
 </div>
@@ -485,16 +486,80 @@ const rsDt=d=>new Date(d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',
 function rsBadge(x){
   if(!x.rs)return'';
   return x.rs.stav==='podepsano'
-    ?' <span style="color:#43a047;font-size:12px;font-weight:700;white-space:nowrap">✍ podepsáno na dálku '+rsDt(x.rs.podepsano)+'</span>'
+    ?' <span style="color:#43a047;font-size:12px;font-weight:700;white-space:nowrap">✍ podepsáno na dálku '+rsDt(x.rs.podepsano)+'</span>'+(x.rs.zmeneno?' <span style="color:#e53935;font-size:12px;font-weight:700;white-space:nowrap">⚠ změněno po podpisu</span>':'')
     :' <span style="color:#f9a825;font-size:12px;font-weight:700;white-space:nowrap">⏳ čeká na podpis</span>';
 }
 function updateRsUI(){
   const st=$('rsStat'),ac=$('rsActs'),mk=$('rsMk');if(!st)return;
-  if(!remSign){st.textContent='Odkaz zatím nebyl vytvořen.';ac.style.display='none';mk.textContent='✍ Vytvořit odkaz k podpisu';return}
-  st.innerHTML=remSign.stav==='podepsano'
-    ?'✅ Zákazník <b>'+esc(remSign.jmeno||'')+'</b> podepsal na dálku '+new Date(remSign.podepsano).toLocaleString('cs-CZ')
+  if(!remSign){st.textContent='Odkaz zatím nebyl vytvořen.';ac.style.display='none';mk.textContent='✍ Vytvořit odkaz k podpisu';$('rsHist').innerHTML='';return}
+  const sg=remSign.stav==='podepsano';
+  st.innerHTML=sg
+    ?'✅ Zákazník <b>'+esc(remSign.jmeno||'')+'</b> podepsal na dálku '+new Date(remSign.podepsano).toLocaleString('cs-CZ')+(remSign.ip?' <span style="color:var(--mu);font-size:12px">· IP '+esc(remSign.ip)+'</span>':'')
+      +(remSign.zmeneno?'<div style="color:#e53935;font-weight:700;margin-top:6px">⚠ Protokol byl po podpisu změněn. Podepsaná verze odpovídá původnímu obsahu – pošlete zákazníkovi nový odkaz k podpisu.</div>':'')
     :'⏳ Čeká na podpis zákazníka (odkaz vytvořen '+new Date(remSign.created).toLocaleString('cs-CZ')+')';
-  $('rsLink').value=rsLink(remSign.token);ac.style.display='flex';mk.textContent='✍ Vytvořit nový odkaz';
+  $('rsLink').value=rsLink(remSign.token);ac.style.display='flex';
+  mk.textContent=sg&&remSign.zmeneno?'✍ Poslat k novému podpisu':'✍ Vytvořit nový odkaz';
+  $('rsSigned').style.display=sg?'':'none';
+  $('rsHist').innerHTML=(remSign.hist&&remSign.hist.length)?'Dřívější podpisy: '+remSign.hist.map(h=>esc(h.jmeno||'')+' '+rsDt(h.podepsano)+(h.pdfUrl?' (<a href="'+esc(h.pdfUrl)+'" target="_blank" rel="noopener">PDF</a>)':'')).join('; '):'';
+}
+function protoFP(){
+  const k={};K.forEach(e=>{if(e.dataset.k!=='jmO')k[e.dataset.k]=e.value});
+  const j=JSON.stringify({k,r:rv('ready'),d:rv('done'),f:photos.map(p=>(p.t||'')+':'+(p.s||'').length),i:(typeof items==='function'?items():[]).map(x=>[x.n,x.q,x.u])});
+  let h=5381;for(let i=0;i<j.length;i++)h=((h<<5)+h+j.charCodeAt(i))|0;return String(h);
+}
+async function sha256(blob){
+  if(!(window.crypto&&crypto.subtle))return'nedostupny';
+  return[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const sha256Text=t=>sha256(new Blob([t]));
+const rsPdfUrl=tok=>SUPA_URL+'/storage/v1/object/public/protokoly/podpis/'+tok+'/podepsany.pdf';
+async function rsBuildSignedPdf(rs,sigData,title){
+  const base=SUPA_URL+'/storage/v1/object/public/protokoly/podpis/'+rs.token+'/';
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});
+  for(let i=1;i<=(rs.stran||1);i++){
+    const r=await fetch(base+'p'+i+'.jpg');if(!r.ok)throw new Error('Strana '+i+' protokolu nebyla nalezena ('+r.status+')');
+    const du=await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;r.blob().then(b=>f.readAsDataURL(b))});
+    if(i>1)pdf.addPage();
+    pdf.addImage(du,'JPEG',0,0,210,297);
+  }
+  const host=document.createElement('div');
+  host.style.cssText='position:absolute;left:-9999px;top:0;width:794px;height:1123px;background:#fff;color:#111;font-family:Arial,sans-serif;padding:60px 56px;box-sizing:border-box';
+  const row=(a,b)=>'<tr><td style="padding:7px 10px 7px 0;color:#555;vertical-align:top;width:190px">'+a+'</td><td style="padding:7px 0;vertical-align:top;word-break:break-all">'+b+'</td></tr>';
+  const cas=rs.podepsano?new Date(rs.podepsano).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'})+' (server; UTC '+new Date(rs.podepsano).toISOString().replace('T',' ').slice(0,19)+')':'';
+  host.innerHTML='<div style="font-size:24px;font-weight:700;margin-bottom:4px">Doložka o elektronickém podpisu</div>'
+    +'<div style="font-size:14px;color:#555;margin-bottom:24px">'+esc(title||'Předávací protokol')+'</div>'
+    +'<table style="width:100%;border-collapse:collapse;font-size:13px">'
+    +row('Podepsal',esc(rs.jmeno||''))+row('Čas podpisu',esc(cas))+row('IP adresa',esc(rs.ip||'neuvedena'))
+    +row('Zařízení',esc(rs.ua||''))+row('Souhlas zákazníka',esc(rs.souhlas||''))
+    +row('Otisk dokumentu (SHA-256)','<span style="font-family:monospace;font-size:12px">'+esc(rs.hash||'')+'</span>')
+    +row('Číslo žádosti','<span style="font-family:monospace;font-size:12px">'+esc(rs.token)+'</span>')
+    +'</table>'
+    +'<div style="margin-top:26px;font-size:13px;color:#555">Podpis zákazníka:</div>'
+    +'<div style="margin-top:6px"><img src="'+sigData+'" style="height:100px;border:1px solid #ccc;background:#fff"></div>'
+    +'<div style="margin-top:30px;font-size:11px;color:#777;line-height:1.5">Podpis byl zaznamenán elektronicky prostřednictvím jedinečného odkazu zaslaného zákazníkovi. Otisk dokumentu je kontrolní součet stránek protokolu a PDF uložených v okamžiku odeslání žádosti o podpis; při jakékoli změně obsahu by se otisk lišil. Předchozí strany tohoto dokumentu jsou přesně ve znění, které zákazník viděl a podepsal.</div>';
+  document.body.appendChild(host);
+  try{
+    const c=await html2canvas(host,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
+    pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
+  }finally{host.parentNode.removeChild(host)}
+  return pdf;
+}
+async function rsFinalize(rs,sigData,info){
+  const out={};
+  try{
+    const pdf=await rsBuildSignedPdf(rs,sigData,info.title);
+    try{await uploadObj(pdf.output('blob'),'podpis/'+rs.token+'/podepsany.pdf','application/pdf')}
+    catch(e){if(!/409|Duplicate|exists/i.test(e.message))throw e}
+    out.pdfUrl=rsPdfUrl(rs.token);
+  }catch(e){console.warn('podepsaný PDF',e);return out}
+  const opts={publicKey:'AU1iJ2h3qmsmwUss0'};
+  if(info.email&&!rs.kopie){
+    try{await emailjs.send('service_zxsdcak','template_0mk66wp',{to_email:info.email,firma:info.firma||'',zprava:'Dobrý den,\n\nděkujeme za podepsání předávacího protokolu'+(info.akce?' – '+info.akce:'')+'.\nPodepsanou kopii si můžete stáhnout zde:\n'+out.pdfUrl+'\n\nTURTO'},opts);out.kopie=true}catch(e){console.warn('kopie zákazníkovi',e)}
+  }
+  if(!rs.oznameno){
+    try{await emailjs.send('service_zxsdcak','template_0mk66wp',{to_email:'ondrej.kasal@turto.cz',firma:info.firma||'',zprava:'Zákazník '+(rs.jmeno||'')+' podepsal protokol na dálku: '+(info.title||'')+'\nPodepsaný PDF: '+out.pdfUrl},opts);out.oznameno=true}catch(e){console.warn('oznámení',e)}
+  }
+  return out;
 }
 async function rsCall(fn,body){
   const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH,body:JSON.stringify(body)});
@@ -502,7 +567,7 @@ async function rsCall(fn,body){
   const t=await r.text();return t?JSON.parse(t):null;
 }
 async function uploadObj(blob,path,type){
-  const res=await fetch(`${SUPA_URL}/storage/v1/object/protokoly/${path}`,{method:'POST',headers:{'Authorization':`Bearer ${SUPA_KEY}`,'Content-Type':type,'x-upsert':'true'},body:blob});
+  const res=await fetch(`${SUPA_URL}/storage/v1/object/protokoly/${path}`,{method:'POST',headers:{'Authorization':`Bearer ${SUPA_KEY}`,'Content-Type':type,'x-upsert':path.startsWith('podpis/')?'false':'true'},body:blob});
   if(!res.ok)throw new Error('Nahrání souboru se nezdařilo ('+res.status+'): '+(await res.text()).slice(0,200));
 }
 async function renderPageImages(){
@@ -533,10 +598,16 @@ async function rsCreate(){
     const blobs=await renderPageImages(),token=rsToken();
     for(let i=0;i<blobs.length;i++){b.textContent='Nahrávám '+(i+1)+'/'+blobs.length+'…';await uploadObj(blobs[i],'podpis/'+token+'/p'+(i+1)+'.jpg','image/jpeg')}
     b.textContent='Vytvářím PDF…';
-    const pdf=await buildPdf(false);
-    await uploadObj(pdf.output('blob'),'podpis/'+token+'/protokol.pdf','application/pdf');
-    await rsCall('podpis_vytvor',{p_token:token,p_job:jid,p_nazev:(V('akce')||V('firma')||'Předávací protokol')+(V('firma')&&V('akce')?' – '+V('firma'):''),p_stran:blobs.length});
-    remSign={token,created:Date.now(),stav:'odeslano'};updateRsUI();
+    const pdf=await buildPdf(false),pdfBlob=pdf.output('blob');
+    await uploadObj(pdfBlob,'podpis/'+token+'/protokol.pdf','application/pdf');
+    b.textContent='Počítám otisk dokumentu…';
+    const hashe={};
+    for(let i=0;i<blobs.length;i++)hashe['p'+(i+1)+'.jpg']=await sha256(blobs[i]);
+    hashe['protokol.pdf']=await sha256(pdfBlob);
+    const hash=await sha256Text(Object.keys(hashe).map(k=>k+':'+hashe[k]).join('|'));
+    await rsCall('podpis_vytvor',{p_token:token,p_job:jid,p_nazev:(V('akce')||V('firma')||'Předávací protokol')+(V('firma')&&V('akce')?' – '+V('firma'):''),p_stran:blobs.length,p_hash:hash,p_hashe:hashe});
+    const hist=[...((remSign&&remSign.hist)||[]),...((remSign&&remSign.stav==='podepsano')?[{token:remSign.token,jmeno:remSign.jmeno,podepsano:remSign.podepsano,pdfUrl:remSign.pdfUrl||''}]:[])];
+    remSign={token,created:Date.now(),stav:'odeslano',stran:blobs.length,fp:protoFP(),hash,hist};updateRsUI();
     await persist(true);
   }catch(e){alert('Odkaz k podpisu se nepodařilo vytvořit:\n'+(e.message||e)+'\n\nPokud je to poprvé, zkontroluj, že je v Supabase spuštěné nastavení podpisů (soubor podpis-nastaveni.sql).')}
   b.disabled=false;b.textContent=remSign?'✍ Vytvořit nový odkaz':t0;
@@ -551,17 +622,23 @@ async function pollSigns(){
     for(const id of ids){
       let rows;try{rows=await rsCall('podpis_vysledky',{p_job:id})}catch(e){continue}
       if(!rows||!rows.length)continue;
-      const r=rows[0];
+      const j0=id==jid?null:J.find(z=>z.id==id),tok=id==jid?(remSign&&remSign.token):(j0&&j0.rs&&j0.rs.token);
+      const r=rows.find(x=>x.token===tok);if(!r)continue;
+      const sgn={jmeno:r.jmeno,podepsano:r.podepsano,ip:r.ip||'',hash:r.hash||'',ua:r.ua||'',souhlas:r.souhlas||'',stran:r.stran||1};
       if(id==jid){
         await $('sgO').setImg(r.podpis);
         const f=V('firma');K.find(e=>e.dataset.k=='jmO').value=r.jmeno+(f?' / '+f:'');
-        remSign={...remSign,stav:'podepsano',jmeno:r.jmeno,podepsano:r.podepsano,token:r.token};updateRsUI();sv();
+        remSign={...remSign,stav:'podepsano',...sgn,token:r.token,zmeneno:false};
+        Object.assign(remSign,await rsFinalize(remSign,r.podpis,{title:$('rsStat')&&((V('akce')||V('firma'))+(V('firma')&&V('akce')?' – '+V('firma'):'')),firma:V('firma'),akce:V('akce'),email:V('email')}));
+        updateRsUI();sv();
         jmsg('✅ Zákazník podepsal protokol na dálku: '+r.jmeno);n++;
       }else{
         const j=J.find(z=>z.id==id);if(!j)continue;
         const f=(j.k&&j.k.firma)||'';
         j.sgO=r.podpis;j.k={...j.k,jmO:r.jmeno+(f?' / '+f:'')};
-        j.rs={...j.rs,stav:'podepsano',jmeno:r.jmeno,podepsano:r.podepsano,token:r.token};j.ts=Date.now();
+        j.rs={...j.rs,stav:'podepsano',...sgn,token:r.token,zmeneno:false};
+        Object.assign(j.rs,await rsFinalize(j.rs,r.podpis,{title:j.t,firma:f,akce:j.k&&j.k.akce,email:j.k&&j.k.email}));
+        j.ts=Date.now();
         upsertLocal(j);
         await idbReady;const ph=await fetchPhotos(j);
         if(ph.length>=(j.photoCount||0))await sbSave(j,ph);
@@ -593,6 +670,22 @@ $('rsSms').onclick=()=>{
   let tel=(V('tel')||'').replace(/[^\d+]/g,'');if(/^\d{9}$/.test(tel))tel='+420'+tel;
   location.href='sms:'+tel+'?&body='+encodeURIComponent(rsTextSms());
 };
+$('rsSigned').onclick=async()=>{
+  if(!remSign||remSign.stav!=='podepsano')return;
+  if(remSign.pdfUrl){window.open(remSign.pdfUrl,'_blank');return}
+  const b=$('rsSigned');b.disabled=true;b.textContent='Vytvářím…';
+  try{
+    Object.assign(remSign,await rsFinalize(remSign,$('sgO').sig(),{title:(V('akce')||V('firma')),firma:V('firma'),akce:V('akce'),email:V('email')}));
+    updateRsUI();sv();
+    if(remSign.pdfUrl)window.open(remSign.pdfUrl,'_blank');else alert('Podepsaný PDF se nepodařilo vytvořit. Zkuste to znovu.');
+  }finally{b.disabled=false;b.textContent='⬇ Podepsaný protokol (PDF)'}
+};
+let rsEditOk=false;
+document.addEventListener('focusin',e=>{
+  if(rsEditOk||!remSign||remSign.stav!=='podepsano')return;
+  const t=e.target;if(!t||!t.matches||!t.matches('[data-k],input[name=ready],input[name=done]')||t.dataset.k==='jmO')return;
+  if(confirm('Protokol už zákazník podepsal.\n\nZměna se nepromítne do podepsané verze a zakázka se označí „změněno po podpisu". Po úpravě můžete zákazníkovi poslat nový odkaz k podpisu.\n\nChcete protokol upravit?'))rsEditOk=true;else t.blur();
+});
 $('rsChk').onclick=async()=>{
   const b=$('rsChk');b.disabled=true;b.textContent='Kontroluji…';
   const n=await pollSigns();
@@ -634,6 +727,7 @@ function snapJob(){
   commit();
   const k={};K.forEach(e=>k[e.dataset.k]=e.value);
   const t=(V('akce')||V('firma')||'Bez názvu')+(V('firma')&&V('akce')?' – '+V('firma'):'');
+  if(remSign&&remSign.stav==='podepsano'){const z=protoFP()!==remSign.fp;if(z!==!!remSign.zmeneno){remSign.zmeneno=z;updateRsUI()}}
   return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):'',rs:remSign};
 }
 function upsertLocal(o){const i=J.findIndex(x=>x.id==o.id);if(i>=0)J[i]=o;else J.unshift(o);J.sort(byDatum);try{localStorage.setItem('turtoJobs',JSON.stringify(J));return true}catch(e){return false}}
@@ -783,8 +877,8 @@ function renderJobList(){
       });
       const fakturRow=getRole()!=='turto'
         ?'<tr><td colspan="7" style="padding:4px 6px"></td>'
-          +'<td style="padding:6px;text-align:center;font-weight:bold;background:#c62828;color:#fff">K fakturaci<br>ONDRA</td>'
-          +'<td colspan="4" style="padding:4px 6px;text-align:right;font-weight:bold;background:#388e3c;color:#fff">CELKEM: '+cz(sumCelkBez)+' Kč</td></tr>'
+          +'<td style="padding:6px;text-align:center;font-weight:bold;background:#c62828;color:#fff;white-space:nowrap">K fakturaci ONDRA<br><span style="font-size:15px">'+cz(sumO70dop)+' Kč</span></td>'
+          +'<td colspan="4" style="padding:4px 6px;text-align:right;font-weight:bold;background:#388e3c;color:#fff">Celkem bez dopravy: '+cz(sumCelkBez)+' Kč</td></tr>'
         :'';
       html+='<div style="display:flex;justify-content:flex-end;margin:8px 0 0"><button class="b s" data-tblpdf="'+key+'" data-lbl="'+esc(label)+'">⬇ Celá tabulka do PDF</button></div>'
         +'<div data-tbl="'+key+'" style="overflow-x:auto;margin:8px 0 4px">'
@@ -824,7 +918,7 @@ function renderJobList(){
 }
 
 $('jo').onclick=()=>{if(getRole()==='prace')return;hideCN();const l=$('jl');if(l.style.display=='block'){l.style.display='none';return}l.style.display='block';l.innerHTML=renderJobList();if(getRole()==='turto')refreshFakt().then(ch=>{if(ch&&l.style.display=='block')l.innerHTML=renderJobList()});pollSigns()};
-function rst(){snapSig='';remSign=null;K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);drawMat();setPraceTab(_praceTab);dph();updateRsUI()}
+function rst(){snapSig='';remSign=null;rsEditOk=false;K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);drawMat();setPraceTab(_praceTab);dph();updateRsUI()}
 async function applyJob(j,ph){
   rst();
   K.forEach(e=>{if(j.k&&j.k[e.dataset.k]!=null)e.value=j.k[e.dataset.k]});
@@ -834,7 +928,7 @@ async function applyJob(j,ph){
   $('usig').checked=(j.k.jmT||'Ondřej Kasal').trim()=='Ondřej Kasal';updSig();
   selMat=j.selMat||{};selPrace=j.selPrace||{};dopPvc=j.dopPvc||{};dopInj=j.dopInj||{};custMat=j.custMat||[];custPrace=j.custPrace||[];
   if($('sleva-prace'))$('sleva-prace').value=j.slevaP||0;
-  photos=ph||[];snapSig=j.sgS||'';remSign=j.rs||null;updateRsUI();
+  photos=ph||[];snapSig=j.sgS||'';remSign=j.rs||null;rsEditOk=false;updateRsUI();
   $('pr').checked=!!j.pr;$('pr2').checked=!!j.pr2;
   await $('sgT').setImg(j.sgT||'');await $('sgO').setImg(j.sgO||'');
   drawMat();setPraceTab(_praceTab);dph();
