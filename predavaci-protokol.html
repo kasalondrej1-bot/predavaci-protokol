@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 05.12.2026-O</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 06.12.2026-P</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -102,13 +102,15 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 <div><label>Plánovaný rozsah montáže</label><div class="opt" id="rz"></div><input data-k="rozsah" placeholder="nebo doplň vlastní" style="margin-top:6px"></div><div><label>Datum montáže</label><input data-k="datum" type="date"></div>
 <div><label>Číslo zakázky</label><input data-k="zakazka"></div><div><label>Montážník / vedoucí</label><input data-k="montaznik" value="Ondřej Kasal"></div>
 <div><label>Místo montáže (objekt, podlaží, úsek)</label><input data-k="misto"><button class="b l" id="gps" style="margin-top:6px;padding:8px 12px">Doplnit GPS polohu</button></div><div><label>Výrobek / označení</label><input data-k="vyrobek"></div></div>
-<h3>Kontrola připravenosti před montáží</h3>
+<label id="bmRow" style="display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;cursor:pointer;font-weight:700"><input type="checkbox" id="bezMon" style="width:22px;height:22px;margin:0;flex:none;accent-color:#c8222f"><span>Bez montáže na stavbě <span style="font-weight:400;color:var(--mu)">(práce pouze na dílně)</span></span></label>
+<div id="readyBox"><h3>Kontrola připravenosti před montáží</h3>
 <div class="opt" id="ready"></div>
 <label>Nedostatky / omezení</label><textarea data-k="nedostatky" style="min-height:60px"></textarea>
-<label>O nedostatcích informován (jméno, firma, čas)</label><input data-k="informovan">
+<label>O nedostatcích informován (jméno, firma, čas)</label><input data-k="informovan"></div>
 <h3>Provedené práce a stav při odjezdu</h3><div class="opt" id="done"></div>
 <label>Počasí / teplota</label><input data-k="pocasi">
 <label>Co, kde a v jakém množství bylo provedeno / důvod neprovedení</label><textarea data-k="popis"></textarea>
+<label>Provedené práce na dílně</label><textarea data-k="dilna" style="min-height:60px"></textarea>
 <label>Zbývající práce / závady / podmínky pokračování (nejsou-li, uveď „bez“)</label><textarea data-k="zbyva" style="min-height:60px"></textarea></section>
 
 <section class="sec" id="s2"><h2>Materiál</h2>
@@ -384,11 +386,11 @@ function setFaktDom(id,v){document.querySelectorAll('input[data-fakt="'+id+'"]')
 const FL={akce:'Akce / stavba',adrStavby:'Adresa stavby',rozsah:'Plánovaný rozsah montáže',misto:'Místo montáže',pocasi:'Počasí'};
 function missingOf(o){const k=o.k||{},g=n=>(k[n]||'').trim(),m=[];
   if(!g('akce'))m.push('Akce / stavba');if(!g('adrStavby'))m.push('Adresa stavby');if(!g('rozsah'))m.push('Plánovaný rozsah montáže');if(!g('misto'))m.push('Místo montáže');
-  if(!o.ready)m.push('Kontrola připravenosti');if(!o.done)m.push('Provedené práce a stav při odjezdu');if(!g('pocasi'))m.push('Počasí');return m}
-function diffFields(loc,c){const d=[];const ck=c.k||{};Object.keys(FL).forEach(f=>{if(((loc.k&&loc.k[f])||'')!==(ck[f]||''))d.push(FL[f])});if((loc.ready||'')!==(c.ready||''))d.push('Kontrola připravenosti');if((loc.done||'')!==(c.done||''))d.push('Provedené práce a stav při odjezdu');return d}
+  if(!o.ready&&!o.bm)m.push('Kontrola připravenosti');if(!o.done)m.push('Provedené práce a stav při odjezdu');if(!g('pocasi'))m.push('Počasí');return m}
+function diffFields(loc,c){const d=[];const ck=c.k||{};Object.keys(FL).forEach(f=>{if(((loc.k&&loc.k[f])||'')!==(ck[f]||''))d.push(FL[f])});if((loc.ready||'')!==(c.ready||''))d.push('Kontrola připravenosti');if(!!loc.bm!==(c.bm===true||c.bm==='true'))d.push('Bez montáže na stavbě');if((loc.done||'')!==(c.done||''))d.push('Provedené práce a stav při odjezdu');return d}
 async function sbVerify(o,n){
   try{
-    const r=await fetch(SB_URL+'/rest/v1/zakazky?id=eq.'+encodeURIComponent(o.id)+'&select=ts:data->>ts,pc:data->>photoCount,sg:data->>sgT,so:data->>sgO,k:data->k,ready:data->>ready,done:data->>done',{headers:sbH});
+    const r=await fetch(SB_URL+'/rest/v1/zakazky?id=eq.'+encodeURIComponent(o.id)+'&select=ts:data->>ts,pc:data->>photoCount,sg:data->>sgT,so:data->>sgO,k:data->k,ready:data->>ready,done:data->>done,bm:data->>bm',{headers:sbH});
     if(!r.ok)return null;
     const d=(await r.json())[0];
     if(!d)return 'zakázka v cloudu chybí';
@@ -406,7 +408,7 @@ async function checkAll(){
   const out=$('chkOut');if(!out)return;
   out.textContent='Kontroluji…';
   let rem;
-  try{const r=await fetch(SB_URL+'/rest/v1/zakazky?select=id,ts:data->>ts,pc:data->>photoCount,sg:data->>sgT,so:data->>sgO,del:data->>deleted,k:data->k,ready:data->>ready,done:data->>done',{headers:sbH});if(!r.ok)throw 0;rem=await r.json()}
+  try{const r=await fetch(SB_URL+'/rest/v1/zakazky?select=id,ts:data->>ts,pc:data->>photoCount,sg:data->>sgT,so:data->>sgO,del:data->>deleted,k:data->k,ready:data->>ready,done:data->>done,bm:data->>bm',{headers:sbH});if(!r.ok)throw 0;rem=await r.json()}
   catch(e){out.innerHTML='<b style="color:#e53935">❌ Nepodařilo se načíst data z cloudu – kontrola neproběhla.</b>';return}
   const dets=[...document.querySelectorAll('#jl details[open]')],openKeys=dets.map(d=>d.dataset.key),
     scopeLbl=dets.length?dets.map(d=>d.dataset.lbl).join(', '):'všechny měsíce',
@@ -480,6 +482,8 @@ async function tablePdf(key,label,btn){
 }
 /* ===== PODPIS ZÁKAZNÍKA NA DÁLKU ===== */
 let remSign=null,rsPolling=false;
+function applyBm(){const r=$('readyBox');if(r)r.style.display=$('bezMon').checked?'none':''}
+$('bezMon').onchange=()=>{applyBm();sv()};
 const rsToken=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const rsLink=t=>new URL('podpis.html?t='+t,location.href).href;
 const rsDt=d=>new Date(d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -504,7 +508,7 @@ function updateRsUI(){
 }
 function protoFP(){
   const k={};K.forEach(e=>{if(e.dataset.k!=='jmO')k[e.dataset.k]=e.value});
-  const j=JSON.stringify({k,r:rv('ready'),d:rv('done'),f:photos.map(p=>(p.t||'')+':'+(p.s||'').length),i:(typeof items==='function'?items():[]).map(x=>[x.n,x.q,x.u])});
+  const j=JSON.stringify({k,r:rv('ready'),d:rv('done'),b:$('bezMon').checked,f:photos.map(p=>(p.t||'')+':'+(p.s||'').length),i:(typeof items==='function'?items():[]).map(x=>[x.n,x.q,x.u])});
   let h=5381;for(let i=0;i<j.length;i++)h=((h<<5)+h+j.charCodeAt(i))|0;return String(h);
 }
 async function sha256(blob){
@@ -683,7 +687,7 @@ $('rsSigned').onclick=async()=>{
 let rsEditOk=false;
 document.addEventListener('focusin',e=>{
   if(rsEditOk||!remSign||remSign.stav!=='podepsano')return;
-  const t=e.target;if(!t||!t.matches||!t.matches('[data-k],input[name=ready],input[name=done]')||t.dataset.k==='jmO')return;
+  const t=e.target;if(!t||!t.matches||!t.matches('[data-k],input[name=ready],input[name=done],#bezMon')||t.dataset.k==='jmO')return;
   if(confirm('Protokol už zákazník podepsal.\n\nZměna se nepromítne do podepsané verze a zakázka se označí „změněno po podpisu". Po úpravě můžete zákazníkovi poslat nový odkaz k podpisu.\n\nChcete protokol upravit?'))rsEditOk=true;else t.blur();
 });
 $('rsChk').onclick=async()=>{
@@ -728,7 +732,7 @@ function snapJob(){
   const k={};K.forEach(e=>k[e.dataset.k]=e.value);
   const t=(V('akce')||V('firma')||'Bez názvu')+(V('firma')&&V('akce')?' – '+V('firma'):'');
   if(remSign&&remSign.stav==='podepsano'){const z=protoFP()!==remSign.fp;if(z!==!!remSign.zmeneno){remSign.zmeneno=z;updateRsUI()}}
-  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):'',rs:remSign};
+  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):'',rs:remSign,bm:$('bezMon').checked};
 }
 function upsertLocal(o){const i=J.findIndex(x=>x.id==o.id);if(i>=0)J[i]=o;else J.unshift(o);J.sort(byDatum);try{localStorage.setItem('turtoJobs',JSON.stringify(J));return true}catch(e){return false}}
 async function persistOnce(manual){
@@ -918,7 +922,7 @@ function renderJobList(){
 }
 
 $('jo').onclick=()=>{if(getRole()==='prace')return;hideCN();const l=$('jl');if(l.style.display=='block'){l.style.display='none';return}l.style.display='block';l.innerHTML=renderJobList();if(getRole()==='turto')refreshFakt().then(ch=>{if(ch&&l.style.display=='block')l.innerHTML=renderJobList()});pollSigns()};
-function rst(){snapSig='';remSign=null;rsEditOk=false;K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);drawMat();setPraceTab(_praceTab);dph();updateRsUI()}
+function rst(){snapSig='';remSign=null;rsEditOk=false;K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);$('bezMon').checked=false;applyBm();drawMat();setPraceTab(_praceTab);dph();updateRsUI()}
 async function applyJob(j,ph){
   rst();
   K.forEach(e=>{if(j.k&&j.k[e.dataset.k]!=null)e.value=j.k[e.dataset.k]});
@@ -928,7 +932,7 @@ async function applyJob(j,ph){
   $('usig').checked=(j.k.jmT||'Ondřej Kasal').trim()=='Ondřej Kasal';updSig();
   selMat=j.selMat||{};selPrace=j.selPrace||{};dopPvc=j.dopPvc||{};dopInj=j.dopInj||{};custMat=j.custMat||[];custPrace=j.custPrace||[];
   if($('sleva-prace'))$('sleva-prace').value=j.slevaP||0;
-  photos=ph||[];snapSig=j.sgS||'';remSign=j.rs||null;rsEditOk=false;updateRsUI();
+  photos=ph||[];snapSig=j.sgS||'';remSign=j.rs||null;rsEditOk=false;updateRsUI();$('bezMon').checked=!!j.bm;applyBm();
   $('pr').checked=!!j.pr;$('pr2').checked=!!j.pr2;
   await $('sgT').setImg(j.sgT||'');await $('sgO').setImg(j.sgO||'');
   drawMat();setPraceTab(_praceTab);dph();
@@ -1312,9 +1316,10 @@ const pg=b=>`<div class="pg"><div class="hd"><div class="hd-logo">${LOGO_SVG}</d
 function pages(sg,withPrices){const PR=(withPrices!=null?withPrices:($('pr').checked||$('pr2').checked)),L=items(),P=[],hasI=L.length,fm=n=>cz(n);
 P.push(pg(`<div class="dod-wrap"><div class="dod-col"><div class="dod-hd">DODAVATEL:</div><div class="dod-body"><b>TURTO s.r.o. – PRVKY DO ŽELEZOBETONU</b><br>Kaprova 42/14, 110 00 Praha 1<br>IČ: 24196231 &nbsp;&nbsp; DIČ: CZ24196231<br><br>Obchodník: &nbsp;Ing. Milan Soukup<br>Telefon: &nbsp;&nbsp;&nbsp;&nbsp;773 576 510<br>Email: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;milan.soukup@turto.cz</div></div><div class="dod-col"><div class="dod-hd">ODBĚRATEL:</div><div class="dod-body"><b>${esc(V('firma')||'')}</b><br>${V('adresa')?esc(V('adresa'))+'<br>':''} ${V('ico')?'IČ: '+esc(V('ico')):''}${V('ico')&&V('ico2')?' &nbsp; ':''}<br>${V('kontakt')?'Kon. osoba: '+esc(V('kontakt'))+'<br>':''}${V('tel')?'Telefon: '+esc(V('tel'))+'<br>':''}${V('email')?'Email: '+esc(V('email'))+'<br>':''}</div></div></div>
 <h4>Denní montážní protokol</h4><div class="two"><div>${R('Akce / stavba:',V('akce'))}${R('Adresa stavby:',V('adrStavby'))}${R('Plánovaný rozsah:',V('rozsah'))}${R('Místo montáže:',V('misto'))}</div><div>${R('Datum montáže:',fd(V('datum')))}${R('Číslo zakázky:',V('zakazka'))}${R('Montážník:',V('montaznik'))}${R('Výrobek:',V('vyrobek'))}</div></div>
-<h4>Kontrola připravenosti před montáží</h4><div style="color:#8a97a8;margin-bottom:4px">Ověřeno: podklady a místo montáže, podklad / bednění / výztuž, přístup a podmínky pracoviště.</div><div>${ck(['Připraveno','Připraveno s omezením','Nepřipraveno'],rv('ready'))}</div>${R('Nedostatky / omezení:',V('nedostatky'))}${R('O nedostatcích informován:',V('informovan'))}
+${$('bezMon').checked?`<h4>Montáž na stavbě</h4><div>☒ Bez montáže na stavbě (práce provedeny pouze na dílně)</div>`:`<h4>Kontrola připravenosti před montáží</h4><div style="color:#8a97a8;margin-bottom:4px">Ověřeno: podklady a místo montáže, podklad / bednění / výztuž, přístup a podmínky pracoviště.</div><div>${ck(['Připraveno','Připraveno s omezením','Nepřipraveno'],rv('ready'))}</div>${R('Nedostatky / omezení:',V('nedostatky'))}${R('O nedostatcích informován:',V('informovan'))}`}
 <h4>Provedené práce a stav při odjezdu</h4><div>${ck(['Provedeno v plánovaném rozsahu','Provedeno částečně','Neprovedeno'],rv('done'))}</div>${R('Počasí / teplota:',V('pocasi'))}
 <div style="color:#8a97a8;margin:8px 0 2px">Co, kde a v jakém množství bylo provedeno / důvod neprovedení:</div><div class="tx" style="height:190px;overflow:hidden">${esc(V('popis'))}${hasI?'\n(Soupis prací a materiálu viz následující strana.)':''}</div>
+${(V('dilna')||$('bezMon').checked)?`<div style="color:#8a97a8;margin:8px 0 2px">Provedené práce na dílně:</div><div class="tx" style="height:80px;overflow:hidden">${esc(V('dilna'))}</div>`:''}
 <div style="color:#8a97a8;margin:8px 0 2px">Zbývající práce / závady / podmínky pokračování:</div><div class="tx">${esc(V('zbyva'))}</div>`));
 if(hasI){
   // Rozdělit na práce a materiál
