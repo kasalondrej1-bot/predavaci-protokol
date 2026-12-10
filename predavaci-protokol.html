@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-ondra #pwBtn{display:inline-block!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 07.12.2026-R</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input,textarea,select,canvas,label,.opt,.it,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl){pointer-events:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 07.12.2026-S</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -89,6 +89,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 <div id="jb" style="max-width:860px;margin:8px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="b s" id="jn">Nová zakázka</button><button class="b s" id="jo">Otevřít zakázku</button><button class="b" id="js">Uložit zakázku</button><button class="b" id="jcn" style="background:#1b5e20">📋 Cenová nabídka</button><span id="jm" style="align-self:center;color:var(--mu)"></span></div><div id="jl" style="max-width:860px;margin:8px auto 0;padding:0 12px;display:none"></div>
 <div id="cn-panel" style="max-width:860px;margin:8px auto 0;padding:0 12px;display:none"></div>
 <nav id="nav"></nav>
+<div id="rsLockBar"><span>🔒 Protokol podepsal zákazník – úpravy jsou zamčené.</span><button type="button" class="b" id="rsUnlock">🔓 Upravit protokol</button></div>
 <main>
 <section class="sec" id="s0"><h2>Zákazník</h2>
 <label>Najít zákazníka v databázi (název nebo IČO)</label><input id="q" placeholder="Začni psát…" autocomplete="off"><div id="res"></div>
@@ -494,7 +495,7 @@ function rsBadge(x){
     ?' <span style="color:#43a047;font-size:12px;font-weight:700;white-space:nowrap">✍ podepsáno na dálku '+rsDt(x.rs.podepsano)+'</span>'+(x.rs.zmeneno?' <span style="color:#e53935;font-size:12px;font-weight:700;white-space:nowrap">⚠ změněno po podpisu</span>':'')
     :' <span style="color:#f9a825;font-size:12px;font-weight:700;white-space:nowrap">⏳ čeká na podpis</span>';
 }
-function updateRsUI(){
+function updateRsUI(){document.body.classList.toggle('rs-lock',!!(remSign&&remSign.stav==='podepsano'&&!rsEditOk));
   const st=$('rsStat'),ac=$('rsActs'),mk=$('rsMk');if(!st)return;
   if(!remSign){st.textContent='Odkaz zatím nebyl vytvořen.';ac.style.display='none';mk.textContent='✍ Vytvořit odkaz k podpisu';$('rsHist').innerHTML='';return}
   const sg=remSign.stav==='podepsano';
@@ -625,9 +626,11 @@ async function pollSigns(){
     const ids=new Set(J.filter(j=>j.rs&&j.rs.stav==='odeslano').map(j=>j.id));
     if(jid&&remSign&&remSign.stav==='odeslano')ids.add(jid);
     for(const id of ids){
-      let rows;try{rows=await rsCall('podpis_vysledky',{p_job:id})}catch(e){continue}
-      if(!rows||!rows.length)continue;
       const j0=id==jid?null:J.find(z=>z.id==id),tok=id==jid?(remSign&&remSign.token):(j0&&j0.rs&&j0.rs.token);
+      if(!tok)continue;
+      // stahujeme jen aktuální odkaz, ne starší podepsané
+      let rows;try{rows=await rsCall('podpis_vysledky?token=eq.'+encodeURIComponent(tok),{p_job:id})}catch(e){continue}
+      if(!rows||!rows.length)continue;
       const r=rows.find(x=>x.token===tok);if(!r)continue;
       const sgn={jmeno:r.jmeno,podepsano:r.podepsano,ip:r.ip||'',hash:r.hash||'',ua:r.ua||'',souhlas:r.souhlas||'',stran:r.stran||1};
       if(id==jid){
@@ -686,10 +689,12 @@ $('rsSigned').onclick=async()=>{
   }finally{b.disabled=false;b.textContent='⬇ Podepsaný protokol (PDF)'}
 };
 let rsEditOk=false;
+$('rsUnlock').onclick=()=>{
+  if(confirm('Protokol už zákazník podepsal.\n\nZměna se nepromítne do podepsané verze a zakázka se označí „změněno po podpisu". Po úpravě můžete zákazníkovi poslat nový odkaz k podpisu.\n\nChcete protokol upravit?')){rsEditOk=true;updateRsUI()}
+};
 document.addEventListener('focusin',e=>{
   if(rsEditOk||!remSign||remSign.stav!=='podepsano')return;
-  const t=e.target;if(!t||!t.matches||!t.matches('[data-k],input[name=ready],input[name=done],#bezMon,#dilnaChk')||t.dataset.k==='jmO')return;
-  if(confirm('Protokol už zákazník podepsal.\n\nZměna se nepromítne do podepsané verze a zakázka se označí „změněno po podpisu". Po úpravě můžete zákazníkovi poslat nový odkaz k podpisu.\n\nChcete protokol upravit?'))rsEditOk=true;else t.blur();
+  const t=e.target;if(t&&t.matches&&t.matches('[data-k],input[name=ready],input[name=done],#bezMon,#dilnaChk')&&t.dataset.k!=='jmO'&&t.closest('main'))t.blur();
 });
 $('rsChk').onclick=async()=>{
   const b=$('rsChk');b.disabled=true;b.textContent='Kontroluji…';
@@ -698,7 +703,16 @@ $('rsChk').onclick=async()=>{
   if(!n)jmsg('Zákazník zatím nepodepsal.');
 };
 async function sbSave(o,phs){try{const r=await fetch(SB_URL+'/rest/v1/zakazky',{method:'POST',headers:{...sbH,'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:o.id,data:{...o,photos:phs||[]},updated_at:new Date().toISOString()})});return r.ok}catch(e){return false}}
+// Pojistka: zakázky z cloudu nejvýš jednou za 5 minut, i kdyby se stránka načítala dokola
+function loadAllowed(){
+  const KEY='tuLastLoad',now=Date.now();let last=0;
+  for(const n of ['localStorage','sessionStorage'])try{last=Math.max(last,+window[n].getItem(KEY)||0)}catch(e){}
+  if(now-last>=0&&now-last<5*60000)return false;
+  for(const n of ['localStorage','sessionStorage'])try{window[n].setItem(KEY,now)}catch(e){}
+  return true;
+}
 async function sbLoad(){
+  if(!loadAllowed())return null;
   // Načteme data bez fotek (jsou příliš velké -> timeout)
   try{
     // Supabase jsonb operátor: data->>'id' atd., ale fotky vynecháme přes SQL funkci
@@ -786,7 +800,8 @@ document.getElementById('inp_kontakt').addEventListener('change',e=>{const val=e
   const remoteTs=new Map((remote||[]).map(x=>[x.id,x.ts||0]));const toUpload=remote?J.filter(x=>{const rt=remoteTs.get(x.id);return rt==null||(x.ts||0)>rt}):[];
   if(toUpload.length>0){await idbReady;await Promise.all(toUpload.map(async x=>{const ph=await idb.load(x.id);if((x.photoCount||0)>ph.length)return;await sbSave(x,ph)}))}
   fillDL();if(getRole()==='turto')await refreshFakt();renderJL();pollSigns();
-  if(J.length>0)jmsg('Zakázky synchronizovány ('+J.length+')');
+  if(!remote)jmsg('⚠ Zakázky z cloudu teď nenačteny – zobrazuji uložené v tomto zařízení');
+  else if(J.length>0)jmsg('Zakázky synchronizovány ('+J.length+')');
 })();
 function renderJL(){const l=$("jl");if(l)l.innerHTML=renderJobList();}
 $('js').onclick=async()=>{clearTimeout(svT);svT=null;jmsg('Ukládám…');await persist(true)};
