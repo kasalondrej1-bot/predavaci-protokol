@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input,textarea,select,canvas,label,.opt,.it,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl){pointer-events:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 12.12.2026-W</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 12.12.2026-X</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -690,9 +690,15 @@ let rsEditOk=false;
 $('rsUnlock').onclick=()=>{
   if(confirm('Protokol už zákazník podepsal.\n\nZměna se nepromítne do podepsané verze a zakázka se označí „změněno po podpisu". Po úpravě můžete zákazníkovi poslat nový odkaz k podpisu.\n\nChcete protokol upravit?')){rsEditOk=true;updateRsUI()}
 };
+// Při zámku jde text označit a kopírovat, ale ne měnit
+const rsLocked=()=>!!(remSign&&remSign.stav==='podepsano'&&!rsEditOk);
+const rsInMain=t=>t&&t.closest&&t.closest('main')&&!t.closest('#rsLockBar');
+document.addEventListener('beforeinput',e=>{if(rsLocked()&&rsInMain(e.target))e.preventDefault()},true);
+document.addEventListener('keydown',e=>{if(rsLocked()&&rsInMain(e.target)&&e.target.type==='number'&&(e.key==='ArrowUp'||e.key==='ArrowDown'))e.preventDefault()},true);
+document.addEventListener('wheel',e=>{if(rsLocked()&&rsInMain(e.target)&&e.target.type==='number')e.preventDefault()},{capture:true,passive:false});
 document.addEventListener('focusin',e=>{
-  if(rsEditOk||!remSign||remSign.stav!=='podepsano')return;
-  const t=e.target;if(t&&t.matches&&t.matches('[data-k],input[name=ready],input[name=done],#bezMon,#dilnaChk')&&t.dataset.k!=='jmO'&&t.closest('main'))t.blur();
+  if(!rsLocked())return;
+  const t=e.target;if(t&&t.matches&&t.matches('input[type=checkbox],input[type=radio],select')&&rsInMain(t))t.blur();
 });
 $('rsChk').onclick=async()=>{
   const b=$('rsChk');b.disabled=true;b.textContent='Kontroluji…';
