@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 12.12.2026-AA</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 14.12.2026-AB</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -793,6 +793,7 @@ document.getElementById('inp_kontakt').addEventListener('change',e=>{const val=e
   const remote=await sbLoad();
   if(!remote&&!sbSkipped)jmsg('⚠ Zakázky z cloudu se nepodařilo načíst. Zobrazují se jen ty uložené v tomto zařízení.');
   const localMap=new Map(J.map(x=>[x.id,x]));
+  const prevIds=new Set(J.map(x=>x.id)),prevTs=new Map(J.map(x=>[x.id,x.ts||0]));
   if(remote&&remote.length>0){remote.forEach(r=>{
     if(r.deleted){localMap.delete(r.id);return}  // smazaná na jiném zařízení
     if(!localMap.has(r.id)||localMap.get(r.id).ts<r.ts)localMap.set(r.id,r)
@@ -805,7 +806,12 @@ document.getElementById('inp_kontakt').addEventListener('change',e=>{const val=e
   const remoteTs=new Map((remote||[]).map(x=>[x.id,x.ts||0]));const toUpload=remote?J.filter(x=>{const rt=remoteTs.get(x.id);return rt==null||(x.ts||0)>rt}):[];
   if(toUpload.length>0){await idbReady;await Promise.all(toUpload.map(async x=>{const ph=await idb.load(x.id);if((x.photoCount||0)>ph.length)return;await sbSave(x,ph)}))}
   fillDL();if(getRole()==='turto')await refreshFakt();renderJL();pollSigns();
-  if(J.length>0)jmsg('Zakázky z cloudu načteny ('+J.length+')');
+  if(remote){
+    const nove=J.filter(x=>!prevIds.has(x.id)).length,akt=J.filter(x=>prevIds.has(x.id)&&(x.ts||0)>prevTs.get(x.id)).length;
+    jmsg('✅ Načteno z cloudu: '+remote.filter(r=>!r.deleted).length+' zakázek'+(nove||akt?' (nových v tomto zařízení: '+nove+(akt?', aktualizovaných: '+akt:'')+')':' – nic nového'));
+  }else if(sbSkipped){
+    if(J.length>0)jmsg('Zakázky z tohoto zařízení ('+J.length+'). Z cloudu se při otevření načítá max. 1× za 5 min – novější stáhnete tlačítkem „Obnovit z cloudu".');
+  }
 })();
 function renderJL(){const l=$("jl");if(l)l.innerHTML=renderJobList();}
 $('jbk').onclick=async()=>{
