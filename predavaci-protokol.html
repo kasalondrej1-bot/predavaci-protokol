@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 16.12.2026-AD</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 17.12.2026-AE</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -753,7 +753,7 @@ function snapJob(){
   if(remSign&&remSign.stav==='podepsano'){const z=protoFP()!==remSign.fp;if(z!==!!remSign.zmeneno){remSign.zmeneno=z;updateRsUI()}}
   return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):'',rs:remSign,bm:$('bezMon').checked,dl:$('dilnaChk').checked};
 }
-function upsertLocal(o){const i=J.findIndex(x=>x.id==o.id);if(i>=0)J[i]=o;else J.unshift(o);J.sort(byDatum);try{localStorage.setItem('turtoJobs',JSON.stringify(J));return true}catch(e){return false}}
+function upsertLocal(o){const i=J.findIndex(x=>x.id==o.id);if(i>=0)J[i]=o;else J.unshift(o);J.sort(byDatum);try{fillDL()}catch(e){}try{localStorage.setItem('turtoJobs',JSON.stringify(J));return true}catch(e){return false}}
 async function persistOnce(manual){
   if(!jid&&!V('akce')&&!V('firma')&&!photos.length&&!manual)return;
   const o=snapJob(),ph=photos.slice();
@@ -1771,13 +1771,28 @@ async function uploadPdfToSupabase(pdfBlob, fileName) {
 
 // ARES vyhledávání
 document.getElementById('aresBtn').onclick=async()=>{
-  const ico=document.getElementById('inp_ico').value.trim().replace(/\s/g,'');
+  let ico=document.getElementById('inp_ico').value.trim().replace(/\s/g,'');
   if(!ico){alert('Zadej nejdřív IČO');return;}
+  if(!/^\d{1,8}$/.test(ico)){alert('IČO musí mít 8 číslic (zadáno: '+ico+')');return;}
+  ico=ico.padStart(8,'0');
   const btn=document.getElementById('aresBtn');
   btn.textContent='Hledám…';btn.disabled=true;
   try{
-    const r=await fetch(`https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/${ico}`);
-    if(!r.ok)throw new Error('Firma nenalezena (IČO: '+ico+')');
+    let r=null,last='';
+    for(let pokus=0;pokus<3&&!r;pokus++){
+      const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+      try{
+        const x=await fetch(`https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/${ico}`,{signal:ac.signal,headers:{'Accept':'application/json'}});
+        if(x.ok)r=x;
+        else if(x.status===404||x.status===400)throw new Error('IČO '+ico+' nebylo v registru ARES nalezeno.');
+        else last='ARES vrátil chybu '+x.status;
+      }catch(e){
+        if(/ARES nalezeno/.test(e.message))throw e;
+        last=e.name==='AbortError'?'ARES neodpovídá (vypršel čas).':'Nepodařilo se spojit s ARES (zkontrolujte internet).';
+      }finally{clearTimeout(tm)}
+      if(!r&&pokus<2)await new Promise(z=>setTimeout(z,1200));
+    }
+    if(!r)throw new Error(last+' Zkuste to za chvíli, nebo údaje vyplňte ručně.');
     const d=await r.json();
     const firma=d.obchodniJmeno||'';
     const sid=d.sidlo||{};
