@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 17.12.2026-AG</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 17.12.2026-AH</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -297,6 +297,7 @@ function tot(){
         +'</div>';
     }
     $('tot-prace').innerHTML=txt;
+    try{let wp=$('warn-prace');if(!wp){wp=document.createElement('div');wp.id='warn-prace';wp.style.cssText='margin-top:6px;padding:6px 10px;border-radius:6px;background:#4a3b00;color:#ffe082;font-size:.8rem;display:none';$('tot-prace').parentNode.insertBefore(wp,$('tot-prace').nextSibling)}const ww=workWarn({selPrace,custPrace,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,k:{rozsah:(K.find(e=>e.dataset.k==='rozsah')||{}).value||''}});wp.innerHTML=ww.length?'<b>⚠ Kontrola výpočtu:</b><ul style="margin:3px 0 0 16px;padding:0">'+ww.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';wp.style.display=ww.length?'block':'none'}catch(e){}
   }
   return tMat+tPrace;
 }
@@ -389,6 +390,48 @@ async function refreshFakt(){
 }
 function setFaktDom(id,v){document.querySelectorAll('input[data-fakt="'+id+'"]').forEach(cb=>{cb.checked=v;const h=cb.closest('.jitem,tr');if(h)h.classList.toggle('faktd',v)})}
 const FL={akce:'Akce / stavba',adrStavby:'Adresa stavby',rozsah:'Plánovaný rozsah montáže',misto:'Místo montáže',pocasi:'Počasí'};
+
+const PVC_W=['PVC pásy - svary a řezy','PVC pásy - montáž','Těsnicí plechy - montáž','Bentonitová páska - montáž'],INJ_W=['Injektáže'],NOSPLIT_W=['Doprava a vícenáklady','Centrála'];
+function workWarn(j){
+  const w=[];
+  try{
+    const selP=j.selPrace||{},slv=(j.slevaP||0)/100,rz=((j.k&&j.k.rozsah)||'').toLowerCase();
+    const all=[...D_prace.map((x,i)=>({...x,...(selP[i]||{})})).filter((_,i)=>selP[i]&&selP[i].on),...(j.custPrace||[]).filter(c=>c.on)];
+    if(!all.length)return w;
+    const nm=x=>'„'+(x.n||'bez názvu')+'“';
+    const val=x=>(+x.q||0)*(+x.p||0);
+    let cena=0,sum=0;
+    const hasInj=all.some(x=>INJ_W.includes(x.s)),hasPvc=all.some(x=>PVC_W.includes(x.s));
+    all.forEach(x=>{
+      const v=val(x),vs=x.n&&x.n.includes('DOPRAVA pracovníků montáže')?v:v*(1-slv);
+      cena+=vs;
+      if(!x.s||![...PVC_W,...INJ_W,...NOSPLIT_W].includes(x.s))sum+=0;
+      const q=+x.q||0,p=+x.p||0;
+      if(!q&&!p)w.push('Položka '+nm(x)+' je zapnutá, ale nemá množství ani cenu.');
+      else if(!q)w.push('Položka '+nm(x)+' nemá množství (cena '+cz(p)+' Kč) – počítá se jako 0 Kč.');
+      else if(!p)w.push('Položka '+nm(x)+' nemá cenu (množství '+q+') – počítá se jako 0 Kč.');
+      if(v>0){
+        if(!x.s)w.push('Položka '+nm(x)+' nemá zařazení (PVC/injektáže) – dělí se '+(hasInj?'50/50 (zakázka má injektáže)':'70/30')+'. Zkontroluj výběr „Dělení“.');
+        else if(![...PVC_W,...INJ_W,...NOSPLIT_W].includes(x.s))w.push('Položka '+nm(x)+' má neznámou kategorii „'+x.s+'“ – dělení není jisté.');
+        else if(PVC_W.includes(x.s)&&!hasInj&&rz.includes('injekt')&&(j.custPrace||[]).includes(x))w.push('Vlastní položka '+nm(x)+' se dělí 70/30, ale rozsah zakázky je Injektáže – má být 50/50?');
+      }
+      if(x.s==='Doprava a vícenáklady'&&!(x.n&&x.n.toUpperCase().includes('VÍCENÁKLADY'))&&v>0&&false)w.push('');
+    });
+    if(rz.includes('injekt')&&!hasInj)w.push('Rozsah zakázky obsahuje Injektáže, ale žádná položka není v kategorii Injektáže – vše se dělí 70/30.');
+    if(!rz.includes('injekt')&&hasInj&&!hasPvc)w.push('Zakázka má jen položky injektáží (50/50), ale v rozsahu není zaškrtnuto Injektáže.');
+    if(hasInj&&hasPvc)w.push('ℹ Smíšená zakázka: PVC položky 70/30, injektáže 50/50 – zkontroluj, že je to záměr.');
+    // kontrola součtu
+    let o=0,t=0,d=0;
+    all.forEach(x=>{
+      const v=val(x),vs=x.n&&x.n.includes('DOPRAVA pracovníků montáže')?v:v*(1-slv);
+      if(x.s==='Centrála'||x.s==='Doprava a vícenáklady')d+=vs;
+      else if(INJ_W.includes(x.s)||(!PVC_W.includes(x.s)&&hasInj)){o+=vs*.5;t+=vs*.5}
+      else{o+=vs*.7;t+=vs*.3}
+    });
+    if(Math.abs(cena-(o+t+d))>1)w.push('Součet podílů (Ondra '+cz(o+d)+' + TURTO '+cz(t)+' Kč) nesedí na celkovou cenu práce '+cz(cena)+' Kč.');
+  }catch(e){}
+  return w.filter(Boolean);
+}
 function missingOf(o){const k=o.k||{},g=n=>(k[n]||'').trim(),m=[];
   if(!g('akce'))m.push('Akce / stavba');if(!g('adrStavby'))m.push('Adresa stavby');if(!g('rozsah'))m.push('Plánovaný rozsah montáže');if(!g('misto'))m.push('Místo montáže');
   if(!o.ready&&!o.bm)m.push('Kontrola připravenosti');if(!o.done)m.push('Provedené práce a stav při odjezdu');if(!g('pocasi'))m.push('Počasí');return m}
@@ -419,7 +462,7 @@ async function checkAll(){
     scopeLbl=dets.length?dets.map(d=>d.dataset.lbl).join(', '):'všechny měsíce',
     inScope=dt=>!openKeys.length||openKeys.includes(dt?String(dt).slice(0,7):'0000-00'),
     SJ=J.filter(j=>inScope(j.k&&j.k.datum));
-  const rm=new Map(rem.map(x=>[x.id,x])),probs=[],nosig=[],nosigT=[],incompl=[];
+  const rm=new Map(rem.map(x=>[x.id,x])),probs=[],nosig=[],nosigT=[],incompl=[],calcP=[];
   SJ.forEach(j=>{
     const c=rm.get(j.id),p=[];
     if(!c||c.del==='true')p.push('chybí v cloudu');
@@ -431,12 +474,14 @@ async function checkAll(){
     }
     if(p.length)probs.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'): '+p.join('; ')+'</li>');
     const mi=missingOf(j);if(mi.length)incompl.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'): '+mi.join(', ')+'</li>');
+    const cw=workWarn(j);if(cw.length)calcP.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'):<ul style="margin:2px 0 2px 16px">'+cw.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></li>');
     const lbl=esc(j.t||j.id)+' ('+fmtDatum(j.k&&j.k.datum||'')+')';
     if(!j.sgO)nosig.push(lbl);
     if(!j.sgT&&(((j.k&&j.k.jmT)||'Ondřej Kasal').trim()!=='Ondřej Kasal'))nosigT.push(lbl);
   });
   const cloudOnly=rem.filter(x=>x.id!==FAKT_ID&&x.del!=='true'&&inScope(x.k&&x.k.datum)&&!J.some(j=>j.id===x.id)).length;
   out.innerHTML=(probs.length?'<div style="color:#e53935"><b>⚠ Nalezeno '+probs.length+' problémů:</b><ul style="margin:4px 0 4px 18px">'+probs.join('')+'</ul>Zakázku otevři a dej Uložit.</div>':'<div style="color:#43a047"><b>✅ Všechny zkontrolované zakázky ('+SJ.length+') jsou v cloudu kompletní.</b></div>')
+    +(calcP.length?'<div style="margin-top:6px;color:#ffb300"><b>⚠ Nesrovnalosti ve výpočtu / dělení ('+calcP.length+' zakázek):</b><ul style="margin:4px 0 4px 18px">'+calcP.join('')+'</ul></div>':'<div style="color:#43a047;margin-top:4px">✅ Výpočty a dělení 70/30 / 50/50 bez nesrovnalostí.</div>')
     +(incompl.length?'<div style="margin-top:6px"><b>Nevyplněno ('+incompl.length+' zakázek):</b><ul style="margin:4px 0 4px 18px">'+incompl.join('')+'</ul></div>':'')
     +(nosig.length?'<div style="opacity:.8;margin-top:4px">Bez podpisu zákazníka ('+nosig.length+'): '+nosig.join(', ')+'</div>':'')
     +(nosigT.length?'<div style="opacity:.8;margin-top:4px">Bez podpisu TURTO – jiné jméno bez ručního podpisu ('+nosigT.length+'): '+nosigT.join(', ')+'</div>':'')
@@ -768,9 +813,10 @@ async function persistOnce(manual){
   if(!okC)jmsg(okL?'⚠ Uloženo jen v tomto zařízení – cloud se nepodařilo zasáhnout':'❌ Uložení se nepovedlo');
   else if(vr)jmsg('⚠ KONTROLA: v cloudu se neuložilo správně: '+vr+' – zkus znovu Uložit');
   else{
-    const mi=missingOf(o);
+    const mi=missingOf(o),ww=workWarn(o).filter(x=>!x.startsWith('ℹ'));
+    if(ww.length&&manual){jmsg('⚠ Uloženo, ale nesrovnalosti ve výpočtu: '+ww.join(' | '));return}
     if(mi.length&&manual)jmsg('⚠ Uloženo a ověřeno, ale NEVYPLNĚNO: '+mi.join(', '));
-    else jmsg((manual?'Uloženo a synchronizováno: '+o.t:'Automaticky uloženo ✓')+(vr===null?' (bez ověření)':' – ověřeno v cloudu')+(mi.length?' · chybí: '+mi.join(', '):''));
+    else jmsg((manual?'Uloženo a synchronizováno: '+o.t:'Automaticky uloženo ✓')+(vr===null?' (bez ověření)':' – ověřeno v cloudu')+(mi.length?' · chybí: '+mi.join(', '):'')+(ww.length?' · ⚠ výpočet: '+ww.length+' upozornění':''));
   }
 }
 function persist(manual){
