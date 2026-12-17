@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 17.12.2026-AE</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 17.12.2026-AG</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -274,6 +274,7 @@ function tot(){
       else if(x.s==='Doprava a vícenáklady'){if(x.n&&x.n.toUpperCase().includes('VÍCENÁKLADY'))cenJa+=v;else dopJa+=v;}
       else if(PVC_CATS.includes(x.s)){pvcJa+=v*0.7;pvcT+=v*0.3;}
       else if(INJ_CATS.includes(x.s)){injJa+=v*0.5;injT+=v*0.5;}
+      else if(praceAll.some(r=>INJ_CATS.includes(r.s))){injJa+=v*0.5;injT+=v*0.5;} // bez kategorie + injektážní zakázka → 50/50
       else{pvcJa+=v*0.7;pvcT+=v*0.3;}  // ostatní položky bez kategorie → 70/30
     });
     const ondra70bez=pvcJa+injJa;
@@ -284,7 +285,7 @@ function tot(){
     if(tPrace>0){
       txt='<div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:4px">'
         +(getRole()!=='turto'?'<div style="display:flex;flex-direction:column;gap:2px">'
-        +'<span style="color:#8bc34a">Ondra 70% bez dopravy: <b>'+cz(ondra70bez)+' Kč</b></span>'
+        +'<span style="color:#8bc34a">Ondra '+((injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'(PVC 70% / INJ 50%)':'70%'))+' bez dopravy: <b>'+cz(ondra70bez)+' Kč</b></span>'
         +(dopJa>0||cenJa>0?'<span style="color:#ffd54f">Doprava + vícenáklady: <b>'+cz(dopJa+cenJa)+' Kč</b></span>':'')
         +'<span style="color:#8bc34a;font-weight:bold">Ondra celkem: <b>'+cz(ondra)+' Kč</b></span>'
         +'</div>':'')
@@ -299,13 +300,14 @@ function tot(){
   }
   return tMat+tPrace;
 }
+const csel=x=>`<select class="cs" title="Jak se položka dělí mezi Ondru a TURTO" style="margin-top:4px;width:100%;font-size:12px"><option value="PVC pásy - montáž"${x.s==='Injektáže'?'':' selected'}>Dělení 70 % / 30 % (PVC)</option><option value="Injektáže"${x.s==='Injektáže'?' selected':''}>Dělení 50 % / 50 % (injektáže)</option></select>`;
 function row(x,i,c,type){
   const selObj=type==='prace'?selPrace:selMat;
   const s=c?x:(selObj[i]||{});
   const isVic=(x.n==='VÍCENÁKLADY');
   const popVal=s.popis||'';
   const popField=isVic&&type==='prace'?`<input class="vic-popis" placeholder="Popis" value="${esc(popVal)}" style="margin-left:4px;padding:2px 6px;border:1px solid #aaa;border-radius:4px;font-size:12px;width:160px">`:'';
-  return `<div class="it ${s.on?'':'off'}" data-i="${i}" data-c="${c?1:0}"><input type="checkbox" class="o" ${s.on?'checked':''}><div>${c?`<input class="cn" value="${esc(x.n)}" placeholder="Název položky">`:esc(x.n)+(x.d?`<small>${esc(x.d)}</small>`:'')}</div><input type="number" inputmode="decimal" class="q" min="0" step="any" value="${s.q??''}" placeholder="ks"><span class="u">${c?`<input class="cu" list="ul_units" value="${esc(x.u)}">`:(isVic&&type==='prace'?`<select class="uv">${['hod','ks','m'].map(u=>`<option${(s.u||x.u)===u?' selected':''}>${u}</option>`).join('')}</select>`:esc(x.u))}</span><input type="number" inputmode="decimal" class="p" step="any" value="${s.p??x.p}">${popField}</div>`;
+  return `<div class="it ${s.on?'':'off'}" data-i="${i}" data-c="${c?1:0}"><input type="checkbox" class="o" ${s.on?'checked':''}><div>${c?`<input class="cn" value="${esc(x.n)}" placeholder="Název položky">${type==='prace'?csel(x):''}`:esc(x.n)+(x.d?`<small>${esc(x.d)}</small>`:'')}</div><input type="number" inputmode="decimal" class="q" min="0" step="any" value="${s.q??''}" placeholder="ks"><span class="u">${c?`<input class="cu" list="ul_units" value="${esc(x.u)}">`:(isVic&&type==='prace'?`<select class="uv">${['hod','ks','m'].map(u=>`<option${(s.u||x.u)===u?' selected':''}>${u}</option>`).join('')}</select>`:esc(x.u))}</span><input type="number" inputmode="decimal" class="p" step="any" value="${s.p??x.p}">${popField}</div>`;
 }
 const MAT_CATS=['PVC pásy','Injektážní hadičky','Těsnicí plechy','Bentonitová páska'];
 const PRACE_CATS=['PVC pásy - svary a řezy','PVC pásy - montáž','Injektáže','Těsnicí plechy - montáž','Bentonitová páska - montáž','Doprava a vícenáklady','Centrála'];
@@ -339,11 +341,11 @@ $('fp').oninput=drawPrace;if($('sleva-prace'))$('sleva-prace').oninput=tot;$('ad
 $('items-mat').addEventListener('input',e=>{const r=e.target.closest('.it');if(!r)return;const i=+r.dataset.i,c=r.dataset.c=='1',t=e.target,o=c?custMat[i]:(selMat[i]=selMat[i]||{p:D_mat[i].p});
 if(t.classList.contains('o')){o.on=t.checked;if(o.on&&!o.q)o.q=1,r.querySelector('.q').value=1;r.classList.toggle('off',!o.on)}
 else if(t.classList.contains('q')){o.q=t.value;if(t.value&&!o.on){o.on=true;r.querySelector('.o').checked=true;r.classList.remove('off')}}
-else if(t.classList.contains('p'))o.p=t.value;else if(t.classList.contains('cn'))o.n=t.value;else if(t.classList.contains('cu')||t.classList.contains('uv'))o.u=t.value;else if(t.classList.contains('vic-popis'))o.popis=t.value;tot();sv()});
+else if(t.classList.contains('p'))o.p=t.value;else if(t.classList.contains('cn'))o.n=t.value;else if(t.classList.contains('cu')||t.classList.contains('uv'))o.u=t.value;else if(t.classList.contains('cs'))o.s=t.value;else if(t.classList.contains('vic-popis'))o.popis=t.value;tot();sv()});
 $('items-prace').addEventListener('input',e=>{const r=e.target.closest('.it');if(!r)return;const i=+r.dataset.i,c=r.dataset.c=='1',t=e.target,o=c?custPrace[i]:(selPrace[i]=selPrace[i]||{p:D_prace[i].p});
 if(t.classList.contains('o')){o.on=t.checked;if(o.on&&!o.q)o.q=1,r.querySelector('.q').value=1;r.classList.toggle('off',!o.on)}
 else if(t.classList.contains('q')){o.q=t.value;if(t.value&&!o.on){o.on=true;r.querySelector('.o').checked=true;r.classList.remove('off')}}
-else if(t.classList.contains('p'))o.p=t.value;else if(t.classList.contains('cn'))o.n=t.value;else if(t.classList.contains('cu')||t.classList.contains('uv'))o.u=t.value;else if(t.classList.contains('vic-popis'))o.popis=t.value;tot();sv()});
+else if(t.classList.contains('p'))o.p=t.value;else if(t.classList.contains('cn'))o.n=t.value;else if(t.classList.contains('cu')||t.classList.contains('uv'))o.u=t.value;else if(t.classList.contains('cs'))o.s=t.value;else if(t.classList.contains('vic-popis'))o.popis=t.value;tot();sv()});
 drawMat();setPraceTab('pvc');
 /* fotky */
 const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.75))};i.onerror=()=>r(null);i.src=URL.createObjectURL(f)});
@@ -972,9 +974,9 @@ function renderJobList(){
         +'<th style="padding:4px 6px;text-align:left">Stavba</th>'
         +'<th style="padding:4px 6px;text-align:right">Cena celkem</th>'
         +'<th style="padding:4px 6px;text-align:right;background:#a5d6a7;color:#111">Materiál</th>'
-        +(getRole()!=='turto'?'<th style="padding:4px 6px;text-align:right">Ondra 70% bez dopravy</th>':'')
-        +(getRole()!=='turto'?'<th style="padding:4px 6px;text-align:right;background:#f9a825;color:#111">Ondra 70% + doprava</th>':'')
-        +(getRole()!=='turto'?'<th style="padding:4px 6px;text-align:right">TURTO 30%</th>':'')
+        +(getRole()!=='turto'?'<th style="padding:4px 6px;text-align:right">Ondra podíl bez dopravy</th>':'')
+        +(getRole()!=='turto'?'<th style="padding:4px 6px;text-align:right;background:#f9a825;color:#111">Ondra podíl + doprava</th>':'')
+        +(getRole()!=='turto'?'<th style="padding:4px 6px;text-align:right">TURTO podíl</th>':'')
         +'<th style="padding:4px 6px;text-align:right;background:#1976d2">Doprava</th>'
         +'<th style="padding:4px 6px;text-align:right;background:#1976d2">Vícenáklady</th>'
         +'<th style="padding:4px 6px;text-align:right">Celkem bez dopravy</th>'
@@ -993,7 +995,7 @@ function renderJobList(){
         +'<td style="padding:4px 6px;text-align:right">'+cz(sumCelkBez)+' Kč</td>'
         +'</tr>'
         +fakturRow
-        +'</tfoot></table></div>';
+        +'</tfoot></table><div style="font-size:10px;color:#555;margin-top:4px">Podíl: PVC – Ondra 70 % / TURTO 30 % · Injektáže – Ondra 50 % / TURTO 50 %</div></div>';
     }
     html+='</div></details>';
   });
@@ -1463,15 +1465,16 @@ function buildZuctovaniHtml(j){
   const akce=j?j.k&&j.k.akce||'':V('akce');
   const zakazka=j?j.k&&j.k.zakazka||'':V('zakazka');
   const hdr=[datum?datum.split('-').reverse().join('.'):'',firma,akce,zakazka?'č. '+zakazka:''].filter(Boolean).join(' · ');
+  const pO=(injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'PVC 70% / INJ 50%':'70%'),pT=(injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'PVC 30% / INJ 50%':'30%');
   return `<div style="margin-top:24px;border-top:2px solid #1565c0;padding-top:14px;font-family:Arial,sans-serif;font-size:11px;color:#111">
     <div style="font-weight:bold;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#1565c0;margin-bottom:8px">Rozdělení zisku${hdr?' · '+hdr:''}</div>
     <table style="width:100%;border-collapse:collapse;font-size:11px">
       <thead><tr style="background:#1565c0;color:#fff;font-weight:bold">
         <th style="padding:4px 6px;text-align:left">Položka</th>
         <th style="padding:4px 6px;text-align:right">Cena celkem</th>
-        <th style="padding:4px 6px;text-align:right">Ondra 70%<br>bez dopravy</th>
-        <th style="padding:4px 6px;text-align:right;background:#f9a825;color:#111">Ondra 70%<br>+ doprava</th>
-        <th style="padding:4px 6px;text-align:right">TURTO 30%</th>
+        <th style="padding:4px 6px;text-align:right">Ondra ${pO}<br>bez dopravy</th>
+        <th style="padding:4px 6px;text-align:right;background:#f9a825;color:#111">Ondra ${pO}<br>+ doprava</th>
+        <th style="padding:4px 6px;text-align:right">TURTO ${pT}</th>
         <th style="padding:4px 6px;text-align:right;background:#1976d2">Doprava</th>
         <th style="padding:4px 6px;text-align:right;background:#1976d2">Vícenáklady</th>
         <th style="padding:4px 6px;text-align:right">Celkem<br>bez dopravy</th>
