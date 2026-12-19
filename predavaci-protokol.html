@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select:not(.cs),canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select:not(.cs)){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 19.12.2026-AP</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox]:not(.wok),input[type=radio],input[type=file],select:not(.cs),canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select:not(.cs)){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 19.12.2026-AQ</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -303,7 +303,7 @@ function tot(){
         +'</div>';
     }
     $('tot-prace').innerHTML=txt;
-    try{let wp=$('warn-prace');if(!wp){wp=document.createElement('div');wp.id='warn-prace';wp.style.cssText='margin-top:6px;padding:6px 10px;border-radius:6px;background:#4a3b00;color:#ffe082;font-size:.8rem;display:none';$('tot-prace').parentNode.insertBefore(wp,$('tot-prace').nextSibling)}const ww=workWarn({selPrace,custPrace,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,k:{rozsah:(K.find(e=>e.dataset.k==='rozsah')||{}).value||''}});wp.innerHTML=ww.length?'<b>⚠ Kontrola výpočtu:</b><ul style="margin:3px 0 0 16px;padding:0">'+ww.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';wp.style.display=ww.length?'block':'none'}catch(e){}
+    try{let wp=$('warn-prace');if(!wp){wp=document.createElement('div');wp.id='warn-prace';wp.style.cssText='margin-top:6px;padding:6px 10px;border-radius:6px;background:#4a3b00;color:#ffe082;font-size:.8rem;display:none';$('tot-prace').parentNode.insertBefore(wp,$('tot-prace').nextSibling)}const ww=workWarn({selPrace,custPrace,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,k:{rozsah:(K.find(e=>e.dataset.k==='rozsah')||{}).value||''}});const ok=ww.length&&calcOk===wwSig(ww);wp.style.background=ok?'#1f3d22':'#4a3b00';wp.style.color=ok?'#c8e6c9':'#ffe082';wp.innerHTML=ww.length?'<b>'+(ok?'✓ Kontrola výpočtu – potvrzeno':'⚠ Kontrola výpočtu:')+'</b><ul style="margin:3px 0 0 16px;padding:0">'+ww.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><label style="display:flex;gap:8px;align-items:center;margin-top:6px;cursor:pointer"><input type="checkbox" class="wok" data-sig="'+esc(wwSig(ww))+'"'+(ok?' checked':'')+'> Zkontroloval jsem to – je to záměr, nehlásit</label>':'';wp.style.display=ww.length?'block':'none';wp.onchange=e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('wok')){calcOk=t.checked?t.dataset.sig:'';sv();tot()}}}catch(e){}
   }
   return tMat+tPrace;
 }
@@ -326,7 +326,7 @@ function drawMat(){const t=$('fm').value.toLowerCase();let h='',last='';D_mat.fo
 let _praceTab='pvc';
 // Oddělené uložení dopravy pro PVC a Inj záložky (indexy 46,47,48 v D_prace)
 const DOPi=[46,47,48];
-let dopPvc={},dopInj={};
+let dopPvc={},dopInj={},calcOk='';
 function setPraceTab(tab){
   // Uložit stav dopravy pro odcházející záložku
   if(_praceTab==='pvc'){DOPi.forEach(i=>{dopPvc[i]=selPrace[i]?{...selPrace[i]}:undefined});}
@@ -477,6 +477,7 @@ function workWarn(j){
   }catch(e){}
   return w.filter(Boolean);
 }
+const wwSig=w=>w.join('|'),workWarnActive=j=>{const w=workWarn(j);return(j.calcOk&&j.calcOk===wwSig(w))?[]:w};
 function missingOf(o){const k=o.k||{},g=n=>(k[n]||'').trim(),m=[];
   if(!g('akce'))m.push('Akce / stavba');if(!g('adrStavby'))m.push('Adresa stavby');if(!g('rozsah'))m.push('Plánovaný rozsah montáže');if(!g('misto'))m.push('Místo montáže');
   if(!o.ready&&!o.bm)m.push('Kontrola připravenosti');if(!o.done)m.push('Provedené práce a stav při odjezdu');if(!g('pocasi'))m.push('Počasí');return m}
@@ -520,7 +521,7 @@ async function checkAll(){
     }
     if(p.length)probs.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'): '+p.join('; ')+'</li>');
     const mi=missingOf(j);if(mi.length)incompl.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'): '+mi.join(', ')+'</li>');
-    const cw=workWarn(j);if(cw.length)calcP.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'):<ul style="margin:2px 0 2px 16px">'+cw.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></li>');
+    const cw=workWarnActive(j);if(cw.length)calcP.push('<li><b>'+esc(j.t||j.id)+'</b> ('+fmtDatum(j.k&&j.k.datum||'')+'):<ul style="margin:2px 0 2px 16px">'+cw.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></li>');
     const lbl=esc(j.t||j.id)+' ('+fmtDatum(j.k&&j.k.datum||'')+')';
     if(!j.sgO)nosig.push(lbl);
     if(!j.sgT&&(((j.k&&j.k.jmT)||'Ondřej Kasal').trim()!=='Ondřej Kasal'))nosigT.push(lbl);
@@ -811,7 +812,7 @@ document.addEventListener('keydown',e=>{if(rsLocked()&&rsInMain(e.target)&&e.tar
 document.addEventListener('wheel',e=>{if(rsLocked()&&rsInMain(e.target)&&e.target.type==='number')e.preventDefault()},{capture:true,passive:false});
 document.addEventListener('focusin',e=>{
   if(!rsLocked())return;
-  const t=e.target;if(t&&t.matches&&t.matches('input[type=checkbox],input[type=radio],select:not(.cs)')&&rsInMain(t))t.blur();
+  const t=e.target;if(t&&t.matches&&t.matches('input[type=checkbox]:not(.wok),input[type=radio],select:not(.cs)')&&rsInMain(t))t.blur();
 });
 $('rsChk').onclick=async()=>{
   const b=$('rsChk');b.disabled=true;b.textContent='Kontroluji…';
@@ -864,7 +865,7 @@ function snapJob(){
   const k={};K.forEach(e=>k[e.dataset.k]=e.value);
   const t=(V('akce')||V('firma')||'Bez názvu')+(V('firma')&&V('akce')?' – '+V('firma'):'');
   if(remSign&&remSign.stav==='podepsano'){const z=protoFP()!==remSign.fp;if(z!==!!remSign.zmeneno){remSign.zmeneno=z;updateRsUI()}}
-  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):'',rs:remSign,bm:$('bezMon').checked,dl:$('dilnaChk').checked};
+  return{id:jid||Date.now()+'',t,ts:Date.now(),k,ready:rv('ready'),done:rv('done'),selMat,selPrace,dopPvc,dopInj,calcOk,custMat,custPrace,photoCount:photos.length,pr:$('pr').checked,pr2:$('pr2').checked,slevaP:+($('sleva-prace')&&$('sleva-prace').value)||0,sgO:$('sgO').sig(),sgT:$('sgT').sig(),sgS:$('usig').checked?(customSig()||snapSig):'',rs:remSign,bm:$('bezMon').checked,dl:$('dilnaChk').checked};
 }
 function upsertLocal(o){const i=J.findIndex(x=>x.id==o.id);if(i>=0)J[i]=o;else J.unshift(o);J.sort(byDatum);try{fillDL()}catch(e){}try{localStorage.setItem('turtoJobs',JSON.stringify(J));return true}catch(e){return false}}
 async function persistOnce(manual){
@@ -879,7 +880,7 @@ async function persistOnce(manual){
   if(!okC)jmsg(okL?'⚠ Uloženo jen v tomto zařízení – cloud se nepodařilo zasáhnout':'❌ Uložení se nepovedlo');
   else if(vr)jmsg('⚠ KONTROLA: v cloudu se neuložilo správně: '+vr+' – zkus znovu Uložit');
   else{
-    const mi=missingOf(o),ww=workWarn(o).filter(x=>!x.startsWith('ℹ'));
+    const mi=missingOf(o),ww=workWarnActive(o).filter(x=>!x.startsWith('ℹ'));
     if(ww.length&&manual){jmsg('⚠ Uloženo, ale nesrovnalosti ve výpočtu: '+ww.join(' | '));return}
     if(mi.length&&manual)jmsg('⚠ Uloženo a ověřeno, ale NEVYPLNĚNO: '+mi.join(', '));
     else jmsg((manual?'Uloženo a synchronizováno: '+o.t:'Automaticky uloženo ✓')+(vr===null?' (bez ověření)':' – ověřeno v cloudu')+(mi.length?' · chybí: '+mi.join(', '):'')+(ww.length?' · ⚠ výpočet: '+ww.length+' upozornění':''));
@@ -1118,7 +1119,7 @@ function renderJobList(){
 // Když je otevřený seznam zakázek, formulář (prázdná nová zakázka) pod ním se skryje
 {const jl=$('jl'),sync=()=>document.body.classList.toggle('jl-open',jl.style.display==='block');new MutationObserver(sync).observe(jl,{attributes:true,attributeFilter:['style']});sync()}
 $('jo').onclick=()=>{if(getRole()==='prace')return;hideCN();const l=$('jl');if(l.style.display=='block'){l.style.display='none';return}l.style.display='block';l.innerHTML=renderJobList();if(getRole()==='turto')refreshFakt().then(ch=>{if(ch&&l.style.display=='block')l.innerHTML=renderJobList()});pollSigns()};
-function rst(){snapSig='';remSign=null;rsEditOk=false;K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);$('bezMon').checked=false;$('dilnaChk').checked=false;applyBm();drawMat();setPraceTab(_praceTab);dph();updateRsUI()}
+function rst(){snapSig='';remSign=null;rsEditOk=false;K.forEach(e=>{if(!['montaznik','jmT'].includes(e.dataset.k))e.value=''});K.find(e=>e.dataset.k=='datum').value=new Date().toISOString().slice(0,10);K.find(e=>e.dataset.k=='zakazka').value=nextNo();syncR();K.find(e=>e.dataset.k=='informovan').dataset.man='';K.find(e=>e.dataset.k=='jmT').value='Ondřej Kasal';$('usig').checked=true;updSig();document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);selMat={};selPrace={};calcOk='';custMat=[];custPrace=[];photos=[];if($('sleva-prace'))$('sleva-prace').value=0;$('pr').checked=false;$('pr2').checked=false;$('q').value='';$('fm').value='';$('fp').value='';$('res').innerHTML='';$('out').style.display='none';$('sgT').clr(true);$('sgO').clr(true);$('bezMon').checked=false;$('dilnaChk').checked=false;applyBm();drawMat();setPraceTab(_praceTab);dph();updateRsUI()}
 async function applyJob(j,ph){
   rst();
   K.forEach(e=>{if(j.k&&j.k[e.dataset.k]!=null)e.value=j.k[e.dataset.k]});
@@ -1126,7 +1127,7 @@ async function applyJob(j,ph){
   K.find(e=>e.dataset.k=='informovan').dataset.man=(j.k.informovan&&j.k.informovan!==j.k.firma)?'1':'';
   syncR();
   $('usig').checked=(j.k.jmT||'Ondřej Kasal').trim()=='Ondřej Kasal';updSig();
-  selMat=j.selMat||{};selPrace=j.selPrace||{};dopPvc=j.dopPvc||{};dopInj=j.dopInj||{};custMat=j.custMat||[];custPrace=j.custPrace||[];
+  selMat=j.selMat||{};selPrace=j.selPrace||{};dopPvc=j.dopPvc||{};dopInj=j.dopInj||{};calcOk=j.calcOk||'';custMat=j.custMat||[];custPrace=j.custPrace||[];
   if($('sleva-prace'))$('sleva-prace').value=j.slevaP||0;
   photos=ph||[];snapSig=j.sgS||'';remSign=j.rs||null;rsEditOk=false;updateRsUI();$('bezMon').checked=!!j.bm;$('dilnaChk').checked=!!j.dl;applyBm();
   $('pr').checked=!!j.pr;$('pr2').checked=!!j.pr2;
