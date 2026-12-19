@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 19.12.2026-AN</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 19.12.2026-AO</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -156,6 +156,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+const O100='Ondra 100 %';
 const D={"items": [{"s": "PVC pásy", "n": "DA 240/20 - PVC těsnicí pás do dilatačních spár - vnější", "u": "m", "p": 358},{"s": "PVC pásy", "n": "DA 240/35 - PVC těsnicí pás do dilatačních spár - vnější", "u": "m", "p": 442},{"s": "PVC pásy", "n": "DA 320/20 - PVC těsnicí pás do dilatačních spár - vnější", "u": "m", "p": 425},{"s": "PVC pásy", "n": "DA 320/35 - PVC těsnicí pás do dilatačních spár - vnější", "u": "m", "p": 598},{"s": "PVC pásy", "n": "DA 500/35 - PVC těsnicí pás do dilatačních spár - vnější", "u": "m", "p": 887},{"s": "PVC pásy", "n": "D 240 - PVC těsnicí pás do dilatačních spár - vnitřní", "u": "m", "p": 276},{"s": "PVC pásy", "n": "D 320 - PVC těsnicí pás do dilatačních spár - vnitřní", "u": "m", "p": 423},{"s": "PVC pásy", "n": "DA 180/170K - PVC těsnicí pás do dilatačních spár - DODATEČNÝ rohový vnější", "u": "m", "p": 653},{"s": "PVC pásy", "n": "D 180/170K - PVC těsnicí pás do dilatačních spár - DODATEČNÝ rohový vnitřní", "u": "m", "p": 544},{"s": "PVC pásy", "n": "PÁSNICE - 2 m ocelová pásnice k dodatečnému pásu", "u": "m", "p": 726},{"s": "PVC pásy", "n": "PŘÍSLUŠENSTVÍ k ocelové pásnici - šrouby do betonu, bobtnavý tmel, těsnicí pás pod pásnici", "u": "m", "p": 1452},{"s": "PVC pásy", "n": "FA 90/20 - PVC těsnicí pás - ukončovací", "u": "m", "p": 354},{"s": "PVC pásy", "n": "FA 95/30 - PVC těsnicí pás - ukončovací", "u": "m", "p": 462},{"s": "PVC pásy", "n": "FA 50/20 - PVC těsnicí pás - ukončovací", "u": "m", "p": 242},{"s": "PVC pásy", "n": "FL 30/60 - Ukončovací lišta KUNEX, d=2 m", "u": "m", "p": 242},{"s": "PVC pásy", "n": "SPD - spojka plech / dilatace PVC těsnící pás", "u": "bl", "p": 780},{"s": "PVC pásy", "n": "PRE-TEC Plus 2 - hydroizolační pás HDPE pro čerstvé betony", "u": "m2", "p": 420},{"s": "PVC pásy", "n": "PRE-TEC Band - podlepovací páska", "u": "m", "p": 116},{"s": "PVC pásy", "n": "PRE-TEC S-Band - přelepovací páska", "u": "m", "p": 116},{"s": "PVC pásy", "n": "PRE-TEC DS-Band - opravná páska", "u": "m", "p": 116},{"s": "PVC pásy", "n": "IQ-Hybrid 2K - dvousložkový hybridní tmel", "u": "kg", "p": 179},{"s": "PVC pásy - svary a řezy", "n": "SVAR PVC pásu - prostorový (pro PVC pásy o šířce do 320 mm)", "u": "ks", "p": 1080},{"s": "PVC pásy - svary a řezy", "n": "SVAR PVC pásu - prostorový (pro PVC pásy o šířce 500 mm)", "u": "ks", "p": 1620},{"s": "PVC pásy - svary a řezy", "n": "SVAR PVC pásu - napojení rohového pásu", "u": "ks", "p": 1500},{"s": "PVC pásy - svary a řezy", "n": "ŘEZ PVC pásu - prostorový (1 x prostorový svár = 2 x řez) (pro PVC pásy o šířce do 320 mm)", "u": "ks", "p": 350},{"s": "PVC pásy - svary a řezy", "n": "ŘEZ PVC pásu - prostorový (1 x prostorový svár = 2 x řez) (pro PVC pásy o šířce 500 mm)", "u": "ks", "p": 550},{"s": "PVC pásy - svary a řezy", "n": "SVAR PVC pásu - plochý (pro PVC pásy o šířce do 320 mm)", "u": "ks", "p": 850},{"s": "PVC pásy - svary a řezy", "n": "SVAR PVC pásu - plochý (pro PVC pásy o šířce 500 mm)", "u": "ks", "p": 1150},{"s": "PVC pásy - svary a řezy", "n": "ŘEZ PVC pásu - plochý (pro PVC pásy o šířce do 320 mm)", "u": "ks", "p": 200},{"s": "PVC pásy - svary a řezy", "n": "ŘEZ PVC pásu - plochý (pro PVC pásy o šířce 500 mm)", "u": "ks", "p": 300},{"s": "PVC pásy - svary a řezy", "n": "Napojení a montáž SPD spojky na VNĚJŠÍ pás", "u": "ks", "p": 1250},{"s": "PVC pásy - svary a řezy", "n": "Napojení a montáž SPD spojky na VNITŘNÍ pás", "u": "ks", "p": 1100},{"s": "PVC pásy - svary a řezy", "n": "UZAVŘENÍ PVC pásu (pro PVC pásy o šířce do 320 mm)", "u": "ks", "p": 1450},{"s": "PVC pásy - svary a řezy", "n": "UZAVŘENÍ PVC pásu (pro PVC pásy o šířce 500 mm)", "u": "ks", "p": 1850},{"s": "PVC pásy - svary a řezy", "n": "MONTÁŽ PVC pásu - VNĚJŠÍ rohový", "u": "bm", "p": 1800},{"s": "PVC pásy - montáž", "n": "MONTÁŽ PVC pásu - VNĚJŠÍ (včetně materiálu k upevnění PVC pásu a materiálu na vymazání spar/svarů ADEKOU)", "u": "bm", "p": 350},{"s": "PVC pásy - montáž", "n": "MONTÁŽ PVC pásu - VNITŘNÍ", "u": "bm", "p": 750},{"s": "PVC pásy - montáž", "n": "MONTÁŽ hydroizolačního pásu - HYDRAX", "u": "bm", "p": 300},
 {"s": "PVC pásy - montáž", "n": "Montáž injektážních hadiček k PVC pásu", "u": "m", "p": 180},{"s": "Injektážní hadičky", "n": "MONTÁŽ injektážních hadiček (1 - 15 m)", "u": "bm", "p": 180},{"s": "Injektážní hadičky", "n": "MONTÁŽ injektážních hadiček (16 m a více)", "u": "bm", "p": 130},{"s": "Injektážní hadičky", "n": "INJH - Injektážní hadička 12/6", "u": "bm", "p": 50},{"s": "Injektážní hadičky", "n": "PAKR - Tlaková koncovka plastová", "u": "bm", "p": 46},{"s": "Injektážní hadičky", "n": "PLEP - Příchytka injektážní hadičky - plech", "u": "bm", "p": 4.5},{"s": "Injektáže", "n": "PurInjekt Stop složka A 10 L - dvousložková polyuretanová injektážní pryskyřice", "u": "L", "p": 5704},{"s": "Injektáže", "n": "PurInjekt Stop složka B 2 L - dvousložková polyuretanová injektážní pryskyřice (katalyzátor)", "u": "L", "p": 945},{"s": "Injektáže", "n": "PurInjekt Flex (9ltr/10kg) - Dvousložková polyuretanová injektážní pryskyřice", "u": "L", "p": 4895},{"s": "Injektáže", "n": "VRTÁNÍ + OČIŠTĚNÍ děr - malá díra - tl. konstrukce do 300 mm", "u": "ks", "p": 185},{"s": "Injektáže", "n": "VRTÁNÍ + OČIŠTĚNÍ děr - velká díra - tl. konstrukce nad 300 mm", "u": "ks", "p": 285},{"s": "Injektáže", "n": "PŘÍPRAVA A ČIŠTĚNÍ přístroje - INJEKTÁŽNÍ PUMPY", "u": "ks", "p": 1850},{"s": "Injektáže", "n": "PLNĚNÍ injektážních hadiček/pakrů", "u": "hod/osoba", "p": 550},{"s": "Těsnicí plechy", "n": "BK 150/2 A - Těsnicí plech - oboustranný, d=2,5 m", "u": "m", "p": 157},{"s": "Těsnicí plechy", "n": "BK S 150/2 - Těsnicí plech svitek - oboustranný", "u": "m", "p": 155},{"s": "Těsnicí plechy", "n": "MS 150 - Montážní stojan pro plech 150mm (tvar OMEGA)", "u": "m", "p": 25},{"s": "Těsnicí plechy", "n": "Fradiflex 150/2 - Těsnicí plech bitumen premium oboustranný", "u": "m", "p": 164},{"s": "Těsnicí plechy", "n": "ASS-150 - Křížový těsnící plech pro řízenou spáru", "u": "m", "p": 367},{"s": "Těsnicí plechy", "n": "ABS-150 - Bednicí a těsnicí plech, d=2 m", "u": "m", "p": 415},{"s": "Těsnicí plechy", "n": "ABS-280 - Bednicí a těsnicí plech, d=2 m", "u": "m", "p": 506},{"s": "Těsnicí plechy - montáž", "n": "MONTÁŽ těsnícího plechu do pracovní spáry", "u": "bm", "p": 110},{"s": "Těsnicí plechy - montáž", "n": "MONTÁŽ KŘÍŽOVÉHO těsnícího / bednícího plechu", "u": "bm", "p": 155},{"s": "Bentonitová páska - montáž", "n": "OSAZENÍ / LEPENÍ bentonitové pásky", "u": "m", "p": 135},{"s": "Bentonitová páska - montáž", "n": "OSAZENÍ / PŘIPEVNĚNÍ bentonitové pásky pomocí mřížky", "u": "m", "p": 135},{"s": "Těsnicí plechy", "n": "QBK - Quellband Kleber - lepidlo bentonit (310 ml/tuba) - lepí + bobtná", "u": "ks", "p": 135},{"s": "Bentonitová páska", "n": "AQUASTOP 2025 - Bentonit (bobtnající páska)", "u": "m", "p": 77},{"s": "Bentonitová páska", "n": "AQUASTOP 2025 Long Time - Bentonit (bobtnající páska)", "u": "m", "p": 105},{"s": "Bentonitová páska", "n": "UM - Upevňovací mřížka pro bentonitovou pásku", "u": "m", "p": 17},{"s": "Bentonitová páska", "n": "UM LT - Upevňovací mřížka LT pro bentonitovou pásku LT", "u": "m", "p": 25},{"s": "Centrála", "n": "Centrála", "u": "ks", "p": 1500},{"s": "Doprava a vícenáklady", "n": "DOPRAVA pracovníků montáže na stavbu z Hořovic", "u": "km", "p": 25},{"s": "Doprava a vícenáklady", "n": "VÍCENÁKLADY", "u": "hod", "p": 1450},{"s": "Doprava a vícenáklady", "n": "DOPRAVA pracovníků montáže na stavbu z Hořovic - SMAZANO_SKIP", "u": "km", "p": 20}]};
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -270,18 +271,19 @@ function tot(){
   if($('tot-prace')){
     const PVC_CATS=['PVC pásy - svary a řezy','PVC pásy - montáž','Těsnicí plechy - montáž','Bentonitová páska - montáž'];
     const INJ_CATS=['Injektáže'];
-    let pvcJa=0,pvcT=0,injJa=0,injT=0,dopJa=0,cenJa=0;
+    let pvcJa=0,pvcT=0,injJa=0,injT=0,dopJa=0,cenJa=0,o100=0;
     praceAll.forEach(x=>{
       const val=(+x.q||0)*(+x.p||0);
       const v=x.s==='Doprava a vícenáklady'||x.s==='Centrála'?val:val*(1-slevaP);
       if(x.s==='Centrála')cenJa+=v;
       else if(x.s==='Doprava a vícenáklady'){if(x.n&&x.n.toUpperCase().includes('VÍCENÁKLADY'))cenJa+=v;else dopJa+=v;}
+      else if(x.s===O100){o100+=v;}
       else if(PVC_CATS.includes(x.s)){pvcJa+=v*0.7;pvcT+=v*0.3;}
       else if(INJ_CATS.includes(x.s)){injJa+=v*0.5;injT+=v*0.5;}
       else if(praceAll.some(r=>INJ_CATS.includes(r.s))){injJa+=v*0.5;injT+=v*0.5;} // bez kategorie + injektážní zakázka → 50/50
       else{pvcJa+=v*0.7;pvcT+=v*0.3;}  // ostatní položky bez kategorie → 70/30
     });
-    const ondra70bez=pvcJa+injJa;
+    const ondra70bez=pvcJa+injJa+o100;
     const ondra=ondra70bez+dopJa+cenJa;
     const turto=pvcT+injT;
     let txt='Celkem práce: '+cz(tPrace)+' Kč';
@@ -289,7 +291,7 @@ function tot(){
     if(tPrace>0){
       txt='<div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:4px">'
         +(getRole()!=='turto'?'<div style="display:flex;flex-direction:column;gap:2px">'
-        +'<span style="color:#8bc34a">Ondra '+((injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'(PVC 70% / INJ 50%)':'70%'))+' bez dopravy: <b>'+cz(ondra70bez)+' Kč</b></span>'
+        +'<span style="color:#8bc34a">Ondra '+((injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'(PVC 70% / INJ 50%)':'70%'))+(o100>0?' (vč. 100% položek '+cz(o100)+' Kč)':'')+' bez dopravy: <b>'+cz(ondra70bez)+' Kč</b></span>'
         +(dopJa>0||cenJa>0?'<span style="color:#ffd54f">Doprava + vícenáklady: <b>'+cz(dopJa+cenJa)+' Kč</b></span>':'')
         +'<span style="color:#8bc34a;font-weight:bold">Ondra celkem: <b>'+cz(ondra)+' Kč</b></span>'
         +'</div>':'')
@@ -305,7 +307,7 @@ function tot(){
   }
   return tMat+tPrace;
 }
-const csel=x=>`<select class="cs" title="Jak se položka dělí mezi Ondru a TURTO" style="margin-top:4px;width:100%;font-size:12px"><option value="PVC pásy - montáž"${x.s==='Injektáže'?'':' selected'}>Dělení 70 % / 30 % (PVC)</option><option value="Injektáže"${x.s==='Injektáže'?' selected':''}>Dělení 50 % / 50 % (injektáže)</option></select>`;
+const csel=x=>`<select class="cs" title="Jak se položka dělí mezi Ondru a TURTO" style="margin-top:4px;width:100%;font-size:12px"><option value="PVC pásy - montáž"${(x.s==='Injektáže'||x.s===O100)?'':' selected'}>Dělení 70 % / 30 % (PVC)</option><option value="Injektáže"${x.s==='Injektáže'?' selected':''}>Dělení 50 % / 50 % (injektáže)</option><option value="${O100}"${x.s===O100?' selected':''}>100 % Ondra</option></select>`;
 function row(x,i,c,type){
   const selObj=type==='prace'?selPrace:selMat;
   const s=c?x:(selObj[i]||{});
@@ -340,7 +342,7 @@ function setPraceTab(tab){
   drawPrace();
 }
 
-function drawPrace(){const t=$('fp').value.toLowerCase();const cats=_praceTab=='pvc'?PRACE_PVC:PRACE_INJ;const items=D_prace.filter(x=>cats.includes(x.s));let h='',last='';items.forEach((x,i)=>{const gi=D_prace.indexOf(x);if(t&&!(x.n+x.s).toLowerCase().includes(t))return;if(x.s!=last){h+=`<h3>${esc(x.s)}</h3>`;last=x.s}h+=row(x,gi,0,'prace')});const cIdx=custPrace.map((x,i)=>i).filter(i=>{const c=custPrace[i],inj=c.s==='Injektáže';return _praceTab==='inj'?inj:!inj});if(cIdx.length)h+='<h3>Vlastní položky ('+(_praceTab==='inj'?'injektáže – dělení 50/50':'PVC a ostatní')+')</h3>'+cIdx.map(i=>row(custPrace[i],i,1,'prace')).join('');$('items-prace').innerHTML=h;tot()}
+function drawPrace(){const t=$('fp').value.toLowerCase();const cats=_praceTab=='pvc'?PRACE_PVC:PRACE_INJ;const items=D_prace.filter(x=>cats.includes(x.s));let h='',last='';items.forEach((x,i)=>{const gi=D_prace.indexOf(x);if(t&&!(x.n+x.s).toLowerCase().includes(t))return;if(x.s!=last){h+=`<h3>${esc(x.s)}</h3>`;last=x.s}h+=row(x,gi,0,'prace')});const cIdx=custPrace.map((x,i)=>i).filter(i=>{const c=custPrace[i],inj=c.s==='Injektáže';return _praceTab==='inj'?(inj||c.s===O100):!inj});if(cIdx.length)h+='<h3>Vlastní položky ('+(_praceTab==='inj'?'injektáže – dělení 50/50':'PVC a ostatní')+')</h3>'+cIdx.map(i=>row(custPrace[i],i,1,'prace')).join('');$('items-prace').innerHTML=h;tot()}
 $('fm').oninput=drawMat;$('addc-mat').onclick=()=>{custMat.push({n:'',u:'ks',q:1,p:0,on:true});drawMat()};
 $('fp').oninput=drawPrace;if($('sleva-prace'))$('sleva-prace').oninput=tot;$('addc-prace').onclick=()=>{const defS=_praceTab==='pvc'?'PVC pásy - montáž':'Injektáže';custPrace.push({n:'',u:'ks',q:1,p:0,on:true,s:defS});drawPrace()};
 $('items-mat').addEventListener('input',e=>{const r=e.target.closest('.it');if(!r)return;const i=+r.dataset.i,c=r.dataset.c=='1',t=e.target,o=c?custMat[i]:(selMat[i]=selMat[i]||{p:D_mat[i].p});
@@ -447,14 +449,14 @@ function workWarn(j){
     all.forEach(x=>{
       const v=val(x),vs=x.n&&x.n.includes('DOPRAVA pracovníků montáže')?v:v*(1-slv);
       cena+=vs;
-      if(!x.s||![...PVC_W,...INJ_W,...NOSPLIT_W].includes(x.s))sum+=0;
+      if(!x.s||![...PVC_W,...INJ_W,...NOSPLIT_W,O100].includes(x.s))sum+=0;
       const q=+x.q||0,p=+x.p||0;
       if(!q&&!p)w.push('Položka '+nm(x)+' je zapnutá, ale nemá množství ani cenu.');
       else if(!q)w.push('Položka '+nm(x)+' nemá množství (cena '+cz(p)+' Kč) – počítá se jako 0 Kč.');
       else if(!p)w.push('Položka '+nm(x)+' nemá cenu (množství '+q+') – počítá se jako 0 Kč.');
       if(v>0){
         if(!x.s)w.push('Položka '+nm(x)+' nemá zařazení (PVC/injektáže) – dělí se '+(hasInj?'50/50 (zakázka má injektáže)':'70/30')+'. Zkontroluj výběr „Dělení“.');
-        else if(![...PVC_W,...INJ_W,...NOSPLIT_W].includes(x.s))w.push('Položka '+nm(x)+' má neznámou kategorii „'+x.s+'“ – dělení není jisté.');
+        else if(![...PVC_W,...INJ_W,...NOSPLIT_W,O100].includes(x.s))w.push('Položka '+nm(x)+' má neznámou kategorii „'+x.s+'“ – dělení není jisté.');
         else if(PVC_W.includes(x.s)&&!hasInj&&rz.includes('injekt')&&(j.custPrace||[]).includes(x))w.push('Vlastní položka '+nm(x)+' se dělí 70/30, ale rozsah zakázky je Injektáže – má být 50/50?');
       }
       if(x.s==='Doprava a vícenáklady'&&!(x.n&&x.n.toUpperCase().includes('VÍCENÁKLADY'))&&v>0&&false)w.push('');
@@ -467,6 +469,7 @@ function workWarn(j){
     all.forEach(x=>{
       const v=val(x),vs=x.n&&x.n.includes('DOPRAVA pracovníků montáže')?v:v*(1-slv);
       if(x.s==='Centrála'||x.s==='Doprava a vícenáklady')d+=vs;
+      else if(x.s===O100){o+=vs}
       else if(INJ_W.includes(x.s)||(!PVC_W.includes(x.s)&&hasInj)){o+=vs*.5;t+=vs*.5}
       else{o+=vs*.7;t+=vs*.3}
     });
@@ -1017,7 +1020,7 @@ function renderJobList(){
         const custP=zak.custPrace||[];
         const slvP=(zak.slevaP||0)/100;
         const prAll=[...D_prace.map((x,i)=>({...x,...(selP[i]||{})})).filter((_,i)=>selP[i]&&selP[i].on),...custP.filter(c=>c.on)];
-        let cena=0,pvcJa=0,pvcT=0,injJa=0,injT=0,dopJa=0,vicJa=0,matJa=0;
+        let cena=0,pvcJa=0,pvcT=0,injJa=0,injT=0,dopJa=0,vicJa=0,matJa=0,o100=0;
         // Spočítat materiál
         const selM=zak.selMat||{};
         const custM=zak.custMat||[];
@@ -1030,19 +1033,20 @@ function renderJobList(){
           cena+=vs;
           if(x.s==='Centrála'){vicJa+=vs;}
           else if(x.s==='Doprava a vícenáklady'){if(x.n&&x.n.toUpperCase().includes('VÍCENÁKLADY'))vicJa+=vs;else dopJa+=vs;}
+          else if(x.s===O100){o100+=vs;}
           else if(PVC_C.includes(x.s)){pvcJa+=vs*0.7;pvcT+=vs*0.3;}
           else if(INJ_C.includes(x.s)){injJa+=vs*0.5;injT+=vs*0.5;}
           else if(prAll.some(r=>INJ_C.includes(r.s))){injJa+=vs*0.5;injT+=vs*0.5;} // bez kategorie + INJ zakázka → 50/50
           else{pvcJa+=vs*0.7;pvcT+=vs*0.3;} // bez kategorie + PVC zakázka → 70/30
         });
-        const o70bez=pvcJa+injJa;
+        const o70bez=pvcJa+injJa+o100;
         const o70dop=o70bez+dopJa+vicJa;
         const t30bez=pvcT+injT;
         const celkBez=o70bez+t30bez;
         // Validace: součet kategorií musí odpovídat celkové ceně
-        const kategSoucet=pvcJa+pvcT+injJa+injT+dopJa+vicJa;
+        const kategSoucet=pvcJa+pvcT+injJa+injT+dopJa+vicJa+o100;
         const validErr=Math.abs(cena-kategSoucet)>1;
-        const unkItems=prAll.filter(x=>x.s&&![...PVC_C,...INJ_C,'Doprava a vícenáklady','Centrála'].includes(x.s));
+        const unkItems=prAll.filter(x=>x.s&&![...PVC_C,...INJ_C,O100,'Doprava a vícenáklady','Centrála'].includes(x.s));
         const noSItems=prAll.filter(x=>{const vs=(+x.q||0)*(+x.p||0)*(1-((zak.slevaP||0)/100));return vs>0&&(!x.s||x.s==='');});
         const validTip=validErr?'Chyba: Cena='+cz(cena)+' Kč, součet kategorií='+cz(kategSoucet)+' Kč, rozdíl='+cz(Math.abs(cena-kategSoucet))+' Kč'+(unkItems.length?' | Neznámé kategorie: '+unkItems.map(x=>x.n+'('+x.s+')').join(', '):'')+(noSItems.length?' | Bez kategorie: '+noSItems.map(x=>x.n||'?').join(', '):''):'';
         sumCena+=cena;sumO70bez+=o70bez;sumO70dop+=o70dop;sumT30bez+=t30bez;sumDop+=dopJa;sumVic+=vicJa;sumCelkBez+=celkBez;sumMat+=matJa;
@@ -1553,19 +1557,20 @@ function buildZuctovaniHtml(j){
   const prAll=[...D_prace.map((x,i)=>({...x,...(selP[i]||{})})).filter((x,i)=>selP[i]&&selP[i].on),...custP.filter(c=>c.on)];
   const PVC_C=['PVC pásy - svary a řezy','PVC pásy - montáž','Těsnicí plechy - montáž','Bentonitová páska - montáž'];
   const INJ_C=['Injektáže'];
-  let cena=0,pvcJa=0,pvcT=0,injJa=0,injT=0,dopJa=0,vicJa=0,matJa=0;
+  let cena=0,pvcJa=0,pvcT=0,injJa=0,injT=0,dopJa=0,vicJa=0,matJa=0,o100=0;
   prAll.forEach(x=>{
     const val=(+x.q||0)*(+x.p||0);
     const vs=x.n&&x.n.includes('DOPRAVA pracovníků montáže')?val:val*(1-slvP);
     cena+=vs;
     if(x.s==='Centrála')vicJa+=vs;
     else if(x.s==='Doprava a vícenáklady'){if(x.n&&x.n.toUpperCase().includes('VÍCENÁKLADY'))vicJa+=vs;else dopJa+=vs;}
-    else if(PVC_C.includes(x.s)){pvcJa+=vs*0.7;pvcT+=vs*0.3;}
+    else if(x.s===O100){o100+=vs;}
+          else if(PVC_C.includes(x.s)){pvcJa+=vs*0.7;pvcT+=vs*0.3;}
     else if(INJ_C.includes(x.s)){injJa+=vs*0.5;injT+=vs*0.5;}
     else if(prAll.some(r=>INJ_C.includes(r.s))){injJa+=vs*0.5;injT+=vs*0.5;} // bez kategorie + INJ zakázka → 50/50
     else{pvcJa+=vs*0.7;pvcT+=vs*0.3;} // bez kategorie + PVC zakázka → 70/30
   });
-  const o70bez=pvcJa+injJa;
+  const o70bez=pvcJa+injJa+o100;
   const o70dop=o70bez+dopJa+vicJa;
   const t30bez=pvcT+injT;
   const celkBez=o70bez+t30bez;
@@ -1574,7 +1579,7 @@ function buildZuctovaniHtml(j){
   const akce=j?j.k&&j.k.akce||'':V('akce');
   const zakazka=j?j.k&&j.k.zakazka||'':V('zakazka');
   const hdr=[datum?datum.split('-').reverse().join('.'):'',firma,akce,zakazka?'č. '+zakazka:''].filter(Boolean).join(' · ');
-  const pO=(injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'PVC 70% / INJ 50%':'70%'),pT=(injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'PVC 30% / INJ 50%':'30%');
+  const pO=((injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'PVC 70% / INJ 50%':'70%'))+(o100>0?' + 100% pol.':''),pT=(injJa+injT>0&&pvcJa+pvcT===0)?'50%':(injJa+injT>0?'PVC 30% / INJ 50%':'30%');
   return `<div style="margin-top:24px;border-top:2px solid #1565c0;padding-top:14px;font-family:Arial,sans-serif;font-size:11px;color:#111">
     <div style="font-weight:bold;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#1565c0;margin-bottom:8px">Rozdělení zisku${hdr?' · '+hdr:''}</div>
     <table style="width:100%;border-collapse:collapse;font-size:11px">
