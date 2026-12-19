@@ -76,7 +76,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 #lock .lrem{color:#aab3c0;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#lock .lrem input{width:18px;height:18px;padding:0;margin:0;border:0;letter-spacing:0;accent-color:#c8222f}
 #lockBtn{margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}#lockBtn:active{opacity:.7}
 #lock .lerr{color:#ff6b6b;font-size:14px;min-height:20px}
-</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 18.12.2026-AM</div>
+</style><style>.jitem.faktd{box-shadow:inset 4px 0 0 #43a047}tr.faktd>td:first-child{box-shadow:inset 4px 0 0 #43a047}.fkcb{width:20px;height:20px;cursor:pointer;accent-color:#43a047}body.role-petra main,body.role-petra #nav,body.role-petra #jn,body.role-petra #js,body.role-petra #jcn,body.role-petra [data-x],body.role-petra #cn-panel{display:none!important}body.role-petra [data-o]{pointer-events:none}body.role-prace #jrf{display:none!important}#jbk,#jbr{display:none}body.role-ondra #jbk,body.role-ondra #jbr{display:inline-block}body.role-ondra #pwBtn{display:inline-block!important}body.rs-lock main :is(input[type=checkbox],input[type=radio],input[type=file],select,canvas,[data-d],[data-clr],#svc,#aresBtn,#gps,#gps2,#addc-mat,#addc-prace,#upl,label:has(input[type=checkbox],input[type=radio],input[type=file])){pointer-events:none}body.rs-lock main input[type=number]::-webkit-inner-spin-button{display:none}body.rs-lock main :is(input,textarea,select){background:#eceff3!important}#rsLockBar{display:none;position:sticky;top:0;z-index:60;max-width:860px;margin:8px auto 0;padding:10px 14px;background:#fff3cd;color:#5c4400;border:1px solid #e6c34d;border-radius:8px;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:600}body.rs-lock #rsLockBar{display:flex}@media(max-width:600px){.jitem{flex-wrap:wrap!important;gap:6px!important}.jitem>div[data-o]{flex:1 1 100%!important;min-width:0}.jitem>button{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:13px!important}.jitem>label{flex:0 0 auto}}body.jl-open main,body.jl-open #nav{display:none!important}</style></head><body><div style="position:fixed;right:6px;bottom:4px;font:10px Arial,sans-serif;opacity:.55;z-index:2147483647;pointer-events:none;color:#888">verze 19.12.2026-AN</div>
 <div id="lock">
   <div class="llogo">TURTO</div>
   <h2>Předávací protokol</h2>
@@ -145,7 +145,7 @@ canvas.sg{width:100%;height:170px;border:1px dashed var(--mu);border-radius:6px;
 <div class="bar" style="flex-wrap:wrap"><button class="b l" id="rsMail">✉ Poslat e-mailem</button><button class="b l" id="rsCopy">📋 Kopírovat odkaz</button><button class="b l" id="rsSms">💬 Připravit SMS</button><button class="b l" id="rsChk">🔄 Zkontrolovat podpis</button><button class="b l" id="rsSigned" style="display:none">⬇ Podepsaný protokol (PDF)</button></div>
 <div id="rsHist" style="font-size:12px;color:var(--mu)"></div>
 </div>
-<button class="b" id="rsMk">✍ Vytvořit odkaz k podpisu</button>
+<button class="b" id="rsNow" style="background:#2a5a2a;margin-bottom:6px">📱 Podepsat hned na tomto zařízení</button><button class="b" id="rsMk">✍ Vytvořit odkaz k podpisu</button>
 </div>
 <div class="bar"><button class="b l" id="nahled">👁 Zobrazit náhled PDF</button><button class="b" id="mk">Vytvořit PDF</button></div>
 <div id="nahledBox" style="display:none;margin-top:12px"><div id="nahledPages" style="display:flex;flex-direction:column;gap:8px"></div></div>
@@ -750,6 +750,23 @@ async function pollSigns(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pollSigns()});
 setInterval(()=>{if(document.visibilityState==='visible')pollSigns()},45000);
+$('rsNow').onclick=async()=>{
+  const b=$('rsNow');b.disabled=true;
+  try{
+    if(!(remSign&&remSign.stav==='odeslano'&&remSign.fp===protoFP()))await rsCreate();
+    if(remSign&&remSign.stav==='odeslano')rsOverlay(rsLink(remSign.token));
+  }finally{b.disabled=false}
+};
+let _rsOv=null,_rsOvT=null;
+function rsOverlay(url){
+  if(_rsOv)return;
+  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:10001;background:#fff;display:flex;flex-direction:column';
+  o.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1a1f2e;color:#fff;font-size:13px"><span>Podpis protokolu zákazníkem</span><button id="rsOvX" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer">✕ Zpět do aplikace</button></div><iframe src="'+esc(url)+'" style="flex:1;border:0;width:100%"></iframe>';
+  document.body.appendChild(o);_rsOv=o;
+  const close=()=>{clearInterval(_rsOvT);o.remove();_rsOv=null;updateRsUI()};
+  o.querySelector('#rsOvX').onclick=()=>{if(!(remSign&&remSign.stav==='podepsano')&&!confirm('Zavřít podpisovou obrazovku? Zákazník ještě nepodepsal.'))return;close()};
+  _rsOvT=setInterval(async()=>{try{const n=await pollSigns();if(n||(remSign&&remSign.stav==='podepsano')){close();jmsg('✅ Zákazník podepsal protokol')}}catch(e){}},3000);
+}
 $('rsMk').onclick=rsCreate;
 $('rsMail').onclick=async()=>{
   const to=V('email');if(!remSign)return;
@@ -1797,7 +1814,7 @@ function applyRole(role){
   document.body.classList.toggle('role-turto',role==='turto');
   document.body.classList.toggle('role-ondra',role==='ondra');
   document.body.classList.toggle('role-petra',role==='petra');
-  if(role==='petra')setTimeout(()=>{const l=$('jl');if(l&&l.style.display!=='block')$('jo').click()},700);
+  if(role==='petra'||role==='ondra'||role==='turto')setTimeout(()=>{const l=$('jl');if(l&&l.style.display!=='block'&&!jid)$('jo').click()},700);
 }
 const lk=document.getElementById('lock');
 const pinI=document.getElementById('pin');
